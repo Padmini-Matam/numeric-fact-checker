@@ -6,7 +6,7 @@ value. Built end to end on [Adaption](https://adaptionlabs.ai/) for the *Adaptiv
 Challenge* (December 2026).
 
 - **Model (Hugging Face):** [Padmini1/adaption_numeric_fact_checker_v2](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_v2)
-- **Model (Kaggle):** _link to be added_
+- **Model (Kaggle):** https://www.kaggle.com/models/padminimatam/numeric-fact-checker-qwen3-4b 
 - **Base model:** Qwen3-4B-Base + LoRA adapter, trained with Adaption AutoScientist
 
 ![Results on 600 held-out claims](assets/results.png)
