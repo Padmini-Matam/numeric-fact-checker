@@ -30,6 +30,7 @@ values read from the wrong row, and swapped digits.
 - **Base model:** [Qwen/Qwen3-4B-Base](https://huggingface.co/Qwen/Qwen3-4B-Base)
 - **Adapter:** LoRA (r = 32, alpha = 64), trained with Adaption's AutoScientist
 - **Code, data and evaluation:** https://github.com/Padmini-Matam/numeric-fact-checker
+- **Also on Kaggle:** https://www.kaggle.com/models/padminimatam/numeric-fact-checker-qwen3-4b
 - **Author:** Matam Padmini — built for the Adaption *Adaptive Intelligence Challenge* (Dec 2026)
 
 ## Results
@@ -185,6 +186,9 @@ Details: `reports/v1_results.md`.
   has not been tested on real reports, long documents, scanned tables or multi-step questions.
 - **Arithmetic is still the weak spot.** Small calculation slips are caught only 73% of the time, and
   the model's own arithmetic on long sums (e.g. invoices with five lines) can be off.
+- **Unfamiliar table layouts.** The model is less reliable on tables shaped differently from its
+  training data. In the Kaggle demo it reversed a lakh-to-million conversion on a two-row table with no
+  title; on the test set it gets 6 of 10 lakh-to-million conversions right.
 - **One error per claim.** Claims with several mistakes, or with no single right answer, are out of scope.
 - **Stray tokens.** The model sometimes writes a few meaningless tokens before `EXPLANATION:` or
   after `ERROR_TYPE:`. Read the four fields with a regular expression, as in the example above.
@@ -194,7 +198,8 @@ Details: `reports/v1_results.md`.
 
 The repository has the exact test set (`data/test.csv`), the scoring code (`eval_core.py`), the
 Colab notebook (`evaluate.ipynb`, free T4 GPU, about 30 minutes per model), and every run's
-predictions and metrics in `results/`.
+predictions and metrics in `results/`. A short demo notebook is on Kaggle:
+https://www.kaggle.com/models/padminimatam/numeric-fact-checker-qwen3-4b
 
 ## License
 
