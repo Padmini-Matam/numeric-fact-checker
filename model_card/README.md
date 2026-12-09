@@ -19,7 +19,8 @@ tags:
 
 # Numeric Fact-Checker (Qwen3-4B LoRA, v3)
 
-A small model that **checks a numeric claim against a source table or passage**. Given the source,
+A compact 4B model that **checks a numeric claim against a source table or passage**; it runs on a single
+free GPU. Given the source,
 a question and a claimed answer, it recomputes the figure, says whether the claim is right, names
 the type of mistake if it is wrong, and gives the correct value.
 
@@ -75,6 +76,25 @@ automatically by `eval_core.py`.
 
 On the real-world set none of the differences is significant (26 claims is too few), but the
 direction matches the larger sets.
+
+### With the calculator check (recommended)
+The model sets up each calculation well but sometimes writes the wrong result (for example
+`(812.9 - 728.6) / 812.9 x 100 = 10.4098%`; the true value is 10.3703%). [`calc_check.py`](https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/calc_check.py)
+in the repository re-runs every step of the model's working with exact arithmetic, corrects the answer when a
+step slipped, and checks that the verdict agrees with the model's own correct value. It uses only the prompt
+and the model's output, never an answer key.
+
+![v3 alone vs v3 + calculator check](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_v3_augm/resolve/main/calculator_check.png)
+
+| Test set | Verdict | Error type | Corrected value | False alarms ↓ | Misses ↓ |
+|---|---|---|---|---|---|
+| Generated (600) | 87.0 → **93.0** | 74.7 → **78.3** | 70.0 → **86.7** | 14.6 → **6.2** | 11.9 → **7.5** |
+| New layouts (600) | 89.8 → **94.3** | 73.9 → **77.2** | 70.7 → **86.8** | 12.1 → **5.4** | 8.9 → **5.8** |
+| Real-world (26) | 88.5 → **96.2** | 64.3 → **71.4** | 76.9 → **92.3** | 0.0 → **0.0** | 21.4 → **7.1** |
+
+On the generated set it fixed 41 verdicts and broke 5 (exact McNemar p ≈ 4 × 10⁻⁸). The check helps the base
+model too, but v3 + check still beats base + check on both 600-row sets (verdict p ≈ 2 × 10⁻⁹, error type
+p ≈ 8 × 10⁻²⁷). Full tables and limits: `reports/calculator_check.md`.
 
 ### By error type, generated test set (base → v3)
 
@@ -150,6 +170,17 @@ print(fields)
 
 Use greedy decoding and allow about 400 new tokens: long invoice calculations need the room.
 
+To add the calculator check, download [`calc_check.py`](https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/calc_check.py)
+and [`eval_core.py`](https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/eval_core.py) from the
+repository, then:
+
+```python
+from calc_check import verify
+checked, info = verify(prompt, reply)   # same four-field text, corrected if the arithmetic slipped
+print(checked)
+print(info)                             # which check fired, and needs_review for steps it cannot follow
+```
+
 ## Training data
 
 12,000 synthetic, **verified** examples from a deterministic Python generator (`generator.py --style v3`).
@@ -202,17 +233,21 @@ Adaption AutoScientist, instruction tuning (SFT), LoRA on all attention and MLP 
   the default learning rate of 1e-5 and barely learned the task (format followed 15% of the time). Kept
   public as a record; do not use it.
 - **v3 (this model)** used varied layouts, fairer arithmetic slips and 12,000 rows, trained properly.
+- **v3 + calculator check** re-runs the model's own arithmetic: verdict accuracy 87.0% → 93.0% with no retraining.
 
-Details: `reports/v1_results.md` and `reports/v3_results.md` in the repository.
+Details: `reports/v1_results.md`, `reports/v3_results.md` and `reports/calculator_check.md` in the repository.
 
 ## Limitations
 
 - **Synthetic training data.** Seven document types; tested on 26 real claims only.
 - **Arithmetic is the weak spot.** On the real-world set it made its own slip on a growth rate
-  (8.34% instead of 9.05%) and then agreed with a wrong claim of 8.3%.
+  (8.34% instead of 9.05%) and then agreed with a wrong claim of 8.3%. The calculator check fixes this case.
 - **Comparing differently formatted numbers.** On a real claim of "102198 crore" it computed the right
-  answer, wrote it as "1,02,098", and wrongly said the claim matched.
+  answer, wrote it as "1,02,098", and wrongly said the claim matched. The calculator check fixes this case too.
 - **Multi-step unit conversions.** It got a lakh crore → crore → rupees conversion wrong (₹383 instead of ₹3,830).
+  The calculator check cannot follow this step; it marks the answer "needs review".
+- **The calculator check cannot fix a wrong setup** (a wrong row or base). In rare invoice cases where the
+  model made two mistakes that cancel out, the check can turn a right verdict wrong (5 of 600).
 - **One error per claim.** Claims with several mistakes are out of scope.
 - **Stray tokens.** The model sometimes writes a few meaningless tokens before `EXPLANATION:` or after
   `ERROR_TYPE:`. Read the four fields with a regular expression, as in the example above.
@@ -222,8 +257,8 @@ Details: `reports/v1_results.md` and `reports/v3_results.md` in the repository.
 
 The repository has all three test sets (`data/`), the scoring code (`eval_core.py`), the Kaggle
 notebook that runs every comparison in one go (`kaggle/evaluate_all.ipynb`), every run's predictions and
-metrics (`results/`), and `scripts/reproduce_data.sh`, which rebuilds the training and test files byte
-for byte.
+metrics (`results/`), `scripts/rescore_calculator.py`, which applies the calculator check to every saved
+run, and `scripts/reproduce_data.sh`, which rebuilds the training and test files byte for byte.
 
 ## License
 

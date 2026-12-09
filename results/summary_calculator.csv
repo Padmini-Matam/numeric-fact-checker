@@ -1,0 +1,10 @@
+model,test_set,n,steps_flagged,answers_changed,verdicts_fixed,verdicts_broken,mcnemar_p,verdict_acc_before,verdict_acc_after,error_type_acc_before,error_type_acc_after,value_acc_before,value_acc_after,false_alarm_rate_before,false_alarm_rate_after,miss_rate_before,miss_rate_after
+base,generated,600,327,187,78,10,3.3e-14,71.5,82.8,32.8,41.1,48.7,66.5,35.0,28.3,24.2,9.7
+v2,generated,600,265,144,49,6,1.8e-09,85.8,93.0,55.6,60.8,65.3,83.8,16.7,7.9,12.5,6.4
+v3,generated,600,256,125,41,5,4.4e-08,87.0,93.0,74.7,78.3,70.0,86.7,14.6,6.2,11.9,7.5
+base,layouts,600,329,173,50,15,1.6e-05,80.0,85.8,36.9,43.3,57.2,69.2,22.9,23.3,17.8,7.8
+v2,layouts,600,262,142,40,2,4.1e-10,85.8,92.2,55.3,60.6,65.0,83.7,18.3,12.1,11.4,5.0
+v3,layouts,600,243,126,34,7,2.5e-05,89.8,94.3,73.9,77.2,70.7,86.8,12.1,5.4,8.9,5.8
+base,real-world,26,12,7,5,0,0.062,80.8,100.0,42.9,64.3,73.1,100.0,8.3,0.0,28.6,0.0
+v2,real-world,26,15,6,2,0,0.5,88.5,96.2,57.1,64.3,65.4,84.6,16.7,8.3,7.1,0.0
+v3,real-world,26,12,5,2,0,0.5,88.5,96.2,64.3,71.4,76.9,92.3,0.0,0.0,21.4,7.1

@@ -34,6 +34,9 @@ new layouts; error type +19.1 and +18.6 (both p < 10⁻¹⁰); corrected value +
 | UPI value per transaction "₹383" | ₹3,830 | CORRECT | multi-step conversion lakh crore → crore → rupees |
 | Nominal GDP growth "8.3%" | 9.1% | CORRECT (computed 8.34%) | its own arithmetic slipped and matched the wrong claim |
 
+The calculator check (`calc_check.py`, `reports/calculator_check.md`) fixes the Delhi and GDP cases and marks
+the UPI case "needs review": v3 + check gets 25 of 26 real-world claims right.
+
 ## Environments
 Base and v2 on the generated test set come from the Colab runs (`results/predictions_final_*.csv`); all other
 runs come from one Kaggle notebook (`kaggle/evaluate_all.ipynb`). Re-running base and v2 on Kaggle gave
