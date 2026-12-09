@@ -16,7 +16,16 @@ Completions put the working first and the decision last:
 import argparse
 import csv
 import random
+import re
 from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
+
+STYLE = "v2"   # "v3" adds varied table layouts, smaller tables and more varied arithmetic slips
+
+
+def nrows(rng, lo_v2, hi, lo_v3):
+    """Number of table rows. v3 also allows smaller tables; v2 draws are unchanged."""
+    return rng.randint(lo_v3 if STYLE == "v3" else lo_v2, hi)
+
 
 ERROR_TYPES = ["arithmetic", "percentage_base", "rounding",
                "unit_scale", "wrong_reference", "digit_transposition"]
@@ -231,7 +240,7 @@ def quarterly(rng, c):
 
 
 def sales(rng, c):
-    n = rng.randint(3, 6)
+    n = nrows(rng, 3, 6, 2)
     names = rng.sample(ITEMS, n)
     units = [rng.randint(40, 4000) for _ in range(n)]
     if c.indian:
@@ -299,7 +308,7 @@ def sales(rng, c):
 
 
 def budget(rng, c):
-    n = rng.randint(4, 6)
+    n = nrows(rng, 4, 6, 2)
     heads = rng.sample(HEADS, n)
     bud = [r1(rng, 5, 400) for _ in range(n)]
     act = [float(q(b * rng.uniform(0.8, 1.22), 1)) for b in bud]
@@ -357,7 +366,7 @@ def budget(rng, c):
 
 
 def invoice(rng, c):
-    n = rng.randint(3, 5)
+    n = nrows(rng, 3, 5, 2)
     names = rng.sample(ITEMS, n)
     qty = [rng.randint(1, 60) for _ in range(n)]
     if c.indian:
@@ -418,7 +427,7 @@ def emi_calc(P_, annual, months):
 
 
 def loan(rng, c):
-    n = rng.randint(3, 4)
+    n = nrows(rng, 3, 4, 2)
     ids = [f"L-{rng.randint(100, 999)}" for _ in range(n)]
     if c.indian:
         prin = [rng.randint(2, 80) * 50000 for _ in range(n)]
@@ -490,7 +499,7 @@ def loan(rng, c):
 
 
 def census(rng, c):
-    n = rng.randint(4, 6)
+    n = nrows(rng, 4, 6, 2)
     regs = rng.sample(REGIONS, n)
     p1 = [r1(rng, 3, 90) for _ in range(n)]
     p2 = [float(q(p * rng.uniform(0.95, 1.3), 1)) for p in p1]
@@ -548,7 +557,7 @@ def census(rng, c):
 
 
 def lab(rng, c):
-    n = rng.randint(4, 7)
+    n = nrows(rng, 4, 7, 3)
     (a1, u), (a2, _) = rng.sample(ANALYTES, 2)
     v1 = [r1(rng, 0.5, 60, 2) for _ in range(n)]
     v2 = [r1(rng, 0.5, 60, 2) for _ in range(n)]
@@ -595,6 +604,87 @@ def lab(rng, c):
 
 TEMPLATES = [quarterly, sales, budget, invoice, loan, census, lab]
 
+
+
+# --------------------------------------------------------------------------
+# v3: varied presentation of the same source (numbers are never changed)
+# --------------------------------------------------------------------------
+
+TIME_SERIES = {"quarterly_results"}
+
+
+def _split_source(src):
+    """Return (lines before the table, header, rows, lines after) for a markdown-table source."""
+    lines = src.split("\n")
+    t = [i for i, l in enumerate(lines) if l.startswith("|")]
+    if not t:
+        return None
+    pre, post = lines[:t[0]], lines[t[-1] + 1:]
+    cells = [[c.strip() for c in lines[i].strip("|").split("|")] for i in t if not lines[i].startswith("|---")]
+    return pre, cells[0], cells[1:], post
+
+
+def _render(header, rows, fmt):
+    if fmt == "tsv":
+        return "\n".join("\t".join(r) for r in [header] + rows)
+    if fmt == "spaced":
+        w = [max(len(r[j]) for r in [header] + rows) for j in range(len(header))]
+        return "\n".join("   ".join(c.ljust(w[j]) for j, c in enumerate(r)).rstrip() for r in [header] + rows)
+    return table(header, rows)
+
+
+def restyle(e, rng):
+    parts = _split_source(e.source)
+    if parts is None:
+        e.source = re.sub(r"\b1 years\b", "1 year", e.source)
+        return
+    pre, header, rows, post = parts
+    title = [l for l in pre if l.strip()]
+    # move a unit shared by every numeric column into a note, e.g. "All figures in Rs lakh"
+    units = {h[h.rfind("(") + 1:-1] for h in header[1:] if h.endswith(")") and "(" in h}
+    note = []
+    if len(units) == 1 and all(h.endswith(")") for h in header[1:]) and rng.random() < 0.3:
+        u = units.pop()
+        if "%" not in u:
+            header = [header[0]] + [h[:h.rfind("(")].strip() for h in header[1:]]
+            note = [rng.choice([f"All figures in {u}.", f"(Figures in {u})", f"Unit: {u}"])]
+    # reorder columns (keep the label column first) and, for non-time tables, rows
+    if len(header) >= 3 and rng.random() < 0.3:
+        order = [0] + rng.sample(range(1, len(header)), len(header) - 1)
+        header = [header[j] for j in order]
+        rows = [[r[j] for j in order] for r in rows]
+    if e.doc_type not in TIME_SERIES and len(rows) >= 2 and rng.random() < 0.3:
+        rows = rng.sample(rows, len(rows))
+    # transpose: the label column becomes the header row
+    if len(rows) <= 7 and rng.random() < 0.25:
+        header, rows = [header[0]] + [r[0] for r in rows], [[header[j]] + [r[j] for r in rows] for j in range(1, len(header))]
+        header[0] = ""
+    # a short table can become a passage of sentences
+    body = None
+    if len(rows) <= 4 and len(header) <= 4 and header[0] != "" and rng.random() < 0.15:
+        sents = []
+        for r in rows:
+            bits = []
+            for j in range(1, len(header)):
+                h, v = header[j], r[j]
+                name, u = (h[:h.rfind("(")].strip(), h[h.rfind("(") + 1:-1]) if h.endswith(")") and "(" in h else (h, "")
+                name = name[:1].lower() + name[1:] if name[1:2].islower() else name
+                if u == "%":
+                    bits.append(f"{name.replace(' rate', ' rate').strip()} {v}%")
+                elif u.split(" ")[0] in ("Rs", "USD", "EUR"):
+                    cur, scale = u.split(" ")[0], " ".join(u.split(" ")[1:])
+                    bits.append(f"{name} {cur} {v}" + (f" {scale}" if scale else ""))
+                elif u:
+                    bits.append(f"{name} {v} {u[:-1] if v == '1' and u in ('years', 'months') else u}")
+                else:
+                    bits.append(f"{name} {v}")
+            sents.append(f"{r[0]}: " + ", ".join(bits) + ".")
+        body = " ".join(sents)
+    if body is None:
+        body = _render(header, rows, rng.choices(["md", "tsv", "spaced"], [0.7, 0.15, 0.15])[0])
+    # the title line is sometimes left out, as when a table is pasted on its own
+    keep_title = title and rng.random() < 0.6
+    e.source = "\n".join((title if keep_title else []) + note + [body] + [l for l in post if l.strip()])
 
 # --------------------------------------------------------------------------
 # Error injection
@@ -646,9 +736,32 @@ def inject(e, etype, rng):
         if mag == 0:
             return None
         k = int(Decimal(repr(mag)).adjusted())
+        if STYLE == "v3":
+            slip = rng.choice(["large", "small", "digit"])
+            if slip == "digit":
+                # one digit of the correct value is off by one (a carry or copying slip)
+                d = q(T, e.dec)
+                s_ = format(abs(d), "f")
+                pos = [i for i, ch in enumerate(s_) if ch.isdigit()][:-1]   # never only the last digit
+                if not pos:
+                    return None
+                for _ in range(20):
+                    i = rng.choice(pos)
+                    nd = int(s_[i]) + rng.choice([-1, 1])
+                    if not 0 <= nd <= 9 or (i == pos[0] and nd == 0 and len(pos) > 1 and s_[i + 1:i + 2] != "."):
+                        continue
+                    d2 = Decimal(s_[:i] + str(nd) + s_[i + 1:]) * (-1 if d < 0 else 1)
+                    v = float(d2)
+                    if (T > 0) == (v > 0) and not same(e, v, T):
+                        return v, e.show(v), f"is off by {e.show(abs(v - T)).strip()} because of a calculation slip"
+                return None
+            levels = [k - 1, k - 1, k - 2] if slip == "large" else [k - 2, k - 3, k - 3]
+        else:
+            levels = [k - 1, k - 1, k - 2]
         for _ in range(20):
-            step = 10 ** rng.choice([k - 1, k - 1, k - 2]) * rng.choice([1, 2, 3, 5])
-            step = max(step, 10 ** -e.dec)
+            step = 10 ** rng.choice(levels) * rng.choice([1, 2, 3, 5])
+            # v3: a slip must be at least 3 units of the last decimal place, so it cannot pass for rounding
+            step = max(step, (3 if STYLE == "v3" else 1) * 10 ** -e.dec)
             v = T + rng.choice([-1, 1]) * step
             if (T > 0) == (v > 0) and not same(e, v, T):
                 return v, e.show(v), f"is off by {e.show(abs(v - T)).strip()} because of a calculation slip"
@@ -698,6 +811,8 @@ def generate(n, seed, exclude=frozenset(), p_correct=0.4, p_indian=0.3):
             tpl = rng.choice(TEMPLATES)
             c = Ctx(rng, rng.random() < p_indian)
             e = tpl(rng, c)
+            if STYLE == "v3":
+                restyle(e, rng)
             claim = None
             if lab_ != "none":
                 claim = inject(e, lab_, rng)
@@ -720,12 +835,16 @@ if __name__ == "__main__":
     ap.add_argument("--rows", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--exclude", help="CSV whose prompts must not be repeated (e.g. the train set)")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="CSV whose prompts must not be repeated (e.g. a test set); can be given more than once")
+    ap.add_argument("--style", choices=["v2", "v3"], default="v2",
+                    help="v3: varied table layouts, smaller tables, more varied arithmetic slips")
     a = ap.parse_args()
+    STYLE = a.style
     excl = set()
-    if a.exclude:
-        with open(a.exclude, newline="", encoding="utf-8") as f:
-            excl = {r["prompt"] for r in csv.DictReader(f)}
+    for path in a.exclude:
+        with open(path, newline="", encoding="utf-8") as f:
+            excl |= {r["prompt"] for r in csv.DictReader(f)}
     rows = generate(a.rows, a.seed, frozenset(excl))
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))

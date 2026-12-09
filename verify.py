@@ -90,25 +90,54 @@ def check(path):
         src = p.split("\n\nQUESTION:")[0].replace(",", "")
         srcnums = [float(x) for x in re.findall(r"(?<![\w-])\d+(?:\.\d+)?", src)]
         # table columns, for derived values such as qty x rate or column totals
-        trs = [[c.strip() for c in ln.strip("|").split("|")] for ln in src.split("\n")
-               if ln.startswith("|") and not ln.startswith("|---")][1:]
-        cols = list(zip(*trs)) if trs else []
+        # read the table in any layout: markdown (|), tab-separated or space-aligned; passages have none
+        srclines = [ln for ln in p.split("\n\nQUESTION:")[0].split("\n")[1:] if ln.strip()]
+        if any(ln.startswith("|") for ln in srclines):
+            trs = [[c.strip() for c in ln.strip("|").split("|")] for ln in srclines
+                   if ln.startswith("|") and not ln.startswith("|---")][1:]
+        elif any("\t" in ln for ln in srclines):
+            trs = [ln.split("\t") for ln in srclines if "\t" in ln][1:]
+        else:
+            grid = [re.split(r" {3,}", ln.strip()) for ln in srclines if re.search(r" {3,}", ln)]
+            trs = grid[1:] if grid else []
+        if not trs:
+            # passage written as "Label: name value, name value. Label: ..." -> one row per sentence
+            body_txt = " ".join(srclines[1:] if len(srclines) > 1 and srclines[0].endswith(":") else srclines)
+            pieces = [pc.split(":", 1)[1] for pc in re.split(r"(?<=\.)\s+", body_txt) if ":" in pc]
+            rows_ = [re.findall(r"(?<![\w.])\d[\d,]*(?:\.\d+)?", pc) for pc in pieces]
+            if len(rows_) >= 2 and len({len(r) for r in rows_}) == 1 and rows_[0]:
+                trs = [["row"] + r for r in rows_]
+        trs = [[c.replace(",", "").strip() for c in r] for r in trs]
+        cols = [list(c) for c in zip(*trs)] if trs and len({len(r) for r in trs}) == 1 else []
+        cols += trs  # transposed tables keep their series in rows
         numcols = []
         for col in cols:
-            try:
-                numcols.append([float(x) for x in col])
-            except ValueError:
-                pass
+            vals = []
+            for x in col:
+                try:
+                    vals.append(float(x))
+                except ValueError:
+                    pass
+            if len(vals) >= 2:
+                numcols.append(vals)
+        passage = not trs
         derived = set()
         for a_ in numcols:
             derived.add(round(sum(a_), 4))
             for b_ in numcols:
+                if len(a_) != len(b_):
+                    continue
                 prods = [x * y for x, y in zip(a_, b_)]
                 derived.update(round(x, 4) for x in prods)
                 derived.add(round(sum(prods), 4))
         flat = calc.replace(",", "")
         shown = {float(x) for x in re.findall(r"= (-?\d+(?:\.\d+)?)", flat)}
-        consts = {100.0, 1000.0, 100000.0, 10.0, 12.0, 1.0, float(len(trs))}
+        consts = {100.0, 1000.0, 100000.0, 10.0, 12.0, 1.0, float(len(trs))} | {float(len(c)) for c in numcols}
+        if passage and "borrower" not in p:
+            # passage-style sources: sums and products of the listed values
+            vals = [float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", src)]
+            derived |= {round(x * y, 4) for x in vals for y in vals}
+            problems_passage = True
         body = re.sub(r"= -?\d+(?:\.\d+)?", "=", flat)
         for n_ in ([] if "EMI =" in calc else re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.%])", body)):
             x = float(n_)
@@ -143,6 +172,10 @@ def check(path):
                     says_smaller = False
                 if bigger and not says_bigger or (not bigger) and not says_smaller:
                     problems.append("scale_direction")
+            if etype == "arithmetic" and "train_v3" in path or etype == "arithmetic" and "layouts" in path:
+                unit = 10 ** -decs(cv_s)
+                if abs(cl - cv) < 3 * unit - 1e-9:
+                    problems.append("arithmetic_too_small")
             if etype == "rounding" and abs(cl - cv) > 10 ** -min(decs(cv_s), max(decs(claim_s), 0)) + 1e-9:
                 problems.append("rounding_sig")
         for pr in problems:
