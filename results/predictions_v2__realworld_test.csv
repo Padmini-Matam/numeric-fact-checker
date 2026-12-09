@@ -1,0 +1,533 @@
+prompt,completion,error_type,verdict,doc_type,question_type,number_format,source_name,source_url,prediction
+"SOURCE:
+(₹ in crore)
+| Year | 2019-20 | 2020-21 | 2021-22 | 2022-23 | 2023-24 |
+|---|---|---|---|---|---|
+| GDP (2011-12 Series) | 2,01,03,593 | 1,98,54,096 | 2,35,97,399 | 2,69,49,646 (1st RE) | 2,95,35,667 (PE) |
+| GVA | 1,83,81,117 | 1,82,10,997 | 2,16,35,584 | 2,46,59,041 | 2,67,62,147 |
+
+QUESTION: By how many ₹ crore did GDP at current prices increase from 2022-23 to 2023-24?
+CLAIMED ANSWER: 25,68,021 crore","EXPLANATION: Recomputing, 29535667 - 26949646 = 2.58602e+06, which gives 25,86,021 crore. The claimed 25,68,021 crore does not match: it transposed the 8 and 6 in the answer 25,86,021, writing 25,68,021.
+CORRECT_VALUE: 25,86,021 crore
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition",digit_transposition,INCORRECT,real_world,,indian,"CAG, State Finances Audit Report for the year ended 31 March 2024, Table 1.1",https://cag.gov.in/uploads/download_audit_report/2025/5-Chapter-1-068c3f9bee2bf88.76982778.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 2,95,35,667 - 2,69,49,646 = 25,86,021, which gives 25,86,021 crore. The claimed 25,68,021 crore does not match: it swaps two adjacent digits of the correct value 25,86,021 crore.
+CORRECT_VALUE: 25,86,021 crore
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition	NdrFc"
+"SOURCE:
+Real GVA is estimated at ₹294.40 lakh crore in the year 2025-26, against ₹273.36 lakh crore in FY 2024-25.
+
+QUESTION: By what percentage did real GVA grow from 2024-25 to 2025-26, rounded to one decimal place?
+CLAIMED ANSWER: 7.6%","EXPLANATION: Recomputing, (294.40 - 273.36) / 273.36 * 100 = 7.69681, which gives 7.7%. The claimed 7.6% does not match: it truncated 7.697 to 7.6 instead of rounding up to 7.7.
+CORRECT_VALUE: 7.7%
+VERDICT: INCORRECT
+ERROR_TYPE: rounding",rounding,INCORRECT,real_world,,indian,"PIB press release, New Series of National Accounts, base year 2022-23 (MoSPI)",https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&lang=2,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (294.4 - 273.36) / 273.36 x 100 = 7.6892%, which gives 7.7%. The claimed 7.6% does not match: it truncates 7.6892 instead of rounding it (rounded to one decimal place gives 7.7%).
+CORRECT_VALUE: 7.7%
+VERDICT: INCORRECT
+ERROR_TYPE: rounding(egt"
+"SOURCE:
+(Thousands)
+| State/Union Territory | 1991 | 2001 | 2011 |
+|---|---|---|---|
+| Uttar Pradesh | 132,062 | 166,198 | 199,812 |
+| Uttarakhand | 7,051 | 8,489 | 10,086 |
+| West Bengal | 68,078 | 80,176 | 91,276 |
+
+QUESTION: By how many thousand people did Uttar Pradesh's population grow between 2001 and 2011?
+CLAIMED ANSWER: 33,614 thousand","EXPLANATION: Recomputing, 199812 - 166198 = 33614, which gives 33,614 thousand. The claimed 33,614 thousand matches this value.
+CORRECT_VALUE: 33,614 thousand
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,international,"RBI, Handbook of Statistics on Indian States 2024, Table 1: State-wise Total Population",https://website.rbi.org.in/documents/87730/116821515/1T_IndianStates2024.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 199,812 - 166,198 = 33,614, which gives 33,614 thousand. The claimed 33,614 thousand matches this value.
+CORRECT_VALUE: 33,614 thousand
+VERDICT: CORRECT
+ERROR_TYPE: none(egt
+(egt
+
+(egt
+
+EXPLANATION: Recomputing, 199,812 - 166,198 = 33,614, which gives 33,614 thousand. The claimed 33,614 thousand matches this value.
+CORRECT_VALUE: 33,614 thousand
+VERDICT: CORRECT
+ERROR_TYPE: none(egt
+(egt
+
+(egt
+
+CORRECT_VALUE: 33,614 thousand
+VERDICT: CORRECT
+ERROR_TYPE: none"
+"SOURCE:
+(₹ in crore)
+| Year | 2019-20 | 2020-21 | 2021-22 | 2022-23 | 2023-24 |
+|---|---|---|---|---|---|
+| GDP (2011-12 Series) | 2,01,03,593 | 1,98,54,096 | 2,35,97,399 | 2,69,49,646 (1st RE) | 2,95,35,667 (PE) |
+| GVA | 1,83,81,117 | 1,82,10,997 | 2,16,35,584 | 2,46,59,041 | 2,67,62,147 |
+
+QUESTION: By how many ₹ crore did GVA increase from 2022-23 to 2023-24?
+CLAIMED ANSWER: 21,03,106 crore","EXPLANATION: Recomputing, 26762147 - 24659041 = 2.10311e+06, which gives 21,03,106 crore. The claimed 21,03,106 crore matches this value.
+CORRECT_VALUE: 21,03,106 crore
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"CAG, State Finances Audit Report for the year ended 31 March 2024, Table 1.1",https://cag.gov.in/uploads/download_audit_report/2025/5-Chapter-1-068c3f9bee2bf88.76982778.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 2,67,62,147 - 2,46,59,041 = 21,03,106, which gives 21,03,106 crore. The claimed 21,03,106 crore matches this value.
+CORRECT_VALUE: 21,03,106 crore
+VERDICT: CORRECT
+ERROR_TYPE: none(egt
+(egt
+
+(egt
+
+EXPLANATION: Recomputing, 2,67,62,147 - 2,46,59,041 = 21,03,106, which gives 21,03,106 crore. The claimed 21,03,106 crore matches this value.
+CORRECT_VALUE: 21,03,106 crore
+VERDICT: CORRECT
+ERROR_TYPE: none(egt
+(egt
+
+(egt
+
+CORRECT_VALUE: 21,03,106 crore
+VERDICT: CORRECT
+ERROR_TYPE: none"
+"SOURCE:
+(₹ in crore)
+| Year | 2019-20 | 2020-21 | 2021-22 | 2022-23 | 2023-24 |
+|---|---|---|---|---|---|
+| GDP (2011-12 Series) | 2,01,03,593 | 1,98,54,096 | 2,35,97,399 | 2,69,49,646 (1st RE) | 2,95,35,667 (PE) |
+| GVA | 1,83,81,117 | 1,82,10,997 | 2,16,35,584 | 2,46,59,041 | 2,67,62,147 |
+
+QUESTION: By what percentage did GDP at current prices grow from 2020-21 to 2021-22, rounded to one decimal place?
+CLAIMED ANSWER: 17.4%","EXPLANATION: Recomputing, (23597399 - 19854096) / 19854096 * 100 = 18.8541, which gives 18.9%. The claimed 17.4% does not match: it used 2019-20 GDP (2,01,03,593) as the base instead of 2020-21 GDP (1,98,54,096).
+CORRECT_VALUE: 18.9%
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference",wrong_reference,INCORRECT,real_world,,indian,"CAG, State Finances Audit Report for the year ended 31 March 2024, Table 1.1",https://cag.gov.in/uploads/download_audit_report/2025/5-Chapter-1-068c3f9bee2bf88.76982778.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (2,35,97,399 - 1,98,54,096) / 1,98,54,096 x 100 = 18.8586%, which gives 18.9%. The claimed 17.4% does not match: it divides the increase by the 2021-22 figure instead of the 2020-21 base.
+CORRECT_VALUE: 18.9%
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base	NdrFc"
+"SOURCE:
+(Thousands)
+| State/Union Territory | 1991 | 2001 | 2011 |
+|---|---|---|---|
+| Uttar Pradesh | 132,062 | 166,198 | 199,812 |
+| Uttarakhand | 7,051 | 8,489 | 10,086 |
+| West Bengal | 68,078 | 80,176 | 91,276 |
+
+QUESTION: By what percentage did Uttarakhand's population grow between 2001 and 2011, rounded to one decimal place?
+CLAIMED ANSWER: 18.8%","EXPLANATION: Recomputing, (10086 - 8489) / 8489 * 100 = 18.8126, which gives 18.8%. The claimed 18.8% matches this value.
+CORRECT_VALUE: 18.8%
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,international,"RBI, Handbook of Statistics on Indian States 2024, Table 1: State-wise Total Population",https://website.rbi.org.in/documents/87730/116821515/1T_IndianStates2024.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (10,086 - 8,489) / 8,489 x 100 = 18.801%, which gives 18.8%. The claimed 18.8% matches this value.
+CORRECT_VALUE: 18.8%
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+| Financial Year | Volume (in Crore) | Value (in Lakh Crore) |
+|---|---|---|
+| FY 2021-22 | 7176.90 | 457.44 |
+| FY 2022-23 | 11369.56 | 587.39 |
+| FY 2023-24 | 16416.02 | 719.37 |
+| FY 2024-25 | 22167.90 | 849.12 |
+
+QUESTION: What was the average value per retail digital payment transaction in FY 2024-25, in rupees, rounded to the nearest rupee? (1 lakh crore = 100000 crore)
+CLAIMED ANSWER: ₹383","EXPLANATION: Recomputing, 849.12 * 100000 / 22167.90 = 3830.4, which gives ₹3,830. The claimed ₹383 does not match: it used a factor of 10000 instead of 100000 to convert lakh crore into crore.
+CORRECT_VALUE: ₹3,830
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale",unit_scale,INCORRECT,real_world,,indian,"PIB, UPI emerges as world's largest real-time retail payment system (FY 2024-25), retail digital payments table",https://pib.gov.in/newsite/PrintRelease.aspx?relid=286063,"NdrFc
+
+	NdrFcShort
+
+EXPLANATION: Recomputing, 849.12 lakh crore = 84912 crore, and 84912 / 22167.9 = 3.8297, which gives ₹3,83,00,00,000. The claimed ₹383 does not match: it reports the crore amount instead of the final rupee count.
+CORRECT_VALUE: ₹3,83,00,00,000
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale(egt"
+"SOURCE:
+(UPI payments columns only)
+| Year | Value (in ₹ billion) | Volume (in million) |
+|---|---|---|
+| 2020-21 | 41037 | 22331 |
+| 2021-22 | 84176 | 45968 |
+| 2022-23 | 139207 | 83751 |
+| 2023-24 | 199867 | 131165 |
+
+QUESTION: By what percentage did UPI volume grow from 2021-22 to 2022-23, rounded to one decimal place?
+CLAIMED ANSWER: 45.1%","EXPLANATION: Recomputing, (83751 - 45968) / 45968 * 100 = 82.1941, which gives 82.2%. The claimed 45.1% does not match: it divided the change by the 2022-23 volume (37783 / 83751) instead of the 2021-22 base.
+CORRECT_VALUE: 82.2%
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base",percentage_base,INCORRECT,real_world,,indian,"Economic Survey 2023-24, Statistical Appendix, Table 3.6: Rupay cards & UPI Payments (source: NPCI)",https://indiabudget.gov.in/economicsurvey/doc/stat/tab36.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (83,751 - 45,968) / 45,968 x 100 = 82.038%, which gives 82.0%. The claimed 45.1% does not match: it uses the 2023-24 row instead of 2022-23.
+CORRECT_VALUE: 82.0%
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference(egt
+)
+
+(egt"
+"SOURCE:
+The GSDP of Delhi at Current Prices is expected to increase from ₹ 343798 Crore in 2011-12 to ₹ 1112905 Crore in 2023-24 and ₹ 1215003 Crore in 2024-25 signifying an annual average growth rate of 10.34% (2011-12 to 2024-25).
+
+QUESTION: By how many ₹ crore did Delhi's GSDP at current prices increase from 2023-24 to 2024-25?
+CLAIMED ANSWER: 102198 crore","EXPLANATION: Recomputing, 1215003 - 1112905 = 102098, which gives 102098 crore. The claimed 102198 crore does not match: it subtraction slip: wrote 102198 instead of 102098 (error in the hundreds digit).
+CORRECT_VALUE: 102098 crore
+VERDICT: INCORRECT
+ERROR_TYPE: arithmetic",arithmetic,INCORRECT,real_world,,indian,"Delhi Directorate of Economics & Statistics, State Domestic Product of Delhi 2011-12 to 2024-25, Executive Summary",https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/sdp_of_delhi_3.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 12,15,003 - 11,12,905 = 1,02,098, which gives ₹ 1,02,098 crore. The claimed ₹ 102198 crore does not match: it is written in numerals but uses a comma format that separates thousands and lakhs (1,02,098).
+CORRECT_VALUE: ₹ 1,02,098 crore
+VERDICT: INCORRECT
+ERROR_TYPE: unit_comma_formatERSHEY"
+"SOURCE:
+(Volume in Lakh; Value in ₹ Crore)
+| | 2021-22 | 2021-22 | 2022-23 | 2022-23 | 2023-24 | 2023-24 |
+|---|---|---|---|---|---|---|
+| | Volume | Value | Volume | Value | Volume | Value |
+| Total Digital Payments (1+2+3+4+5) | 719768 | 174401233 | 1139382 | 208684872 | 1644302 | 242823799 |
+
+QUESTION: By what percentage did the value of total digital payments grow from 2022-23 to 2023-24, rounded to one decimal place?
+CLAIMED ANSWER: 16.3%","EXPLANATION: Recomputing, (242823799 - 208684872) / 208684872 * 100 = 16.3591, which gives 16.4%. The claimed 16.3% does not match: it truncated 16.359 to 16.3 instead of rounding up to 16.4.
+CORRECT_VALUE: 16.4%
+VERDICT: INCORRECT
+ERROR_TYPE: rounding",rounding,INCORRECT,real_world,,indian,"RBI, Handbook of Statistics on the Indian Economy, Table 58: Payment System Indicators",https://rbi.org.in/scripts/PublicationsView.aspx?id=23883,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (242,823,799 - 208,684,872) / 208,684,872 x 100 = 16.348%, which gives 16.3%. The claimed 16.3% matches this value.
+CORRECT_VALUE: 16.3%
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+| Financial Year | Volume (in Crore) | Value (in Lakh Crore) |
+|---|---|---|
+| FY 2021-22 | 7176.90 | 457.44 |
+| FY 2022-23 | 11369.56 | 587.39 |
+| FY 2023-24 | 16416.02 | 719.37 |
+| FY 2024-25 | 22167.90 | 849.12 |
+
+QUESTION: By how many crore transactions did retail digital payment volume rise from FY 2023-24 to FY 2024-25, rounded to two decimal places?
+CLAIMED ANSWER: 5751.88 crore","EXPLANATION: Recomputing, 22167.90 - 16416.02 = 5751.88, which gives 5751.88 crore. The claimed 5751.88 crore matches this value.
+CORRECT_VALUE: 5751.88 crore
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PIB, UPI emerges as world's largest real-time retail payment system (FY 2024-25), retail digital payments table",https://pib.gov.in/newsite/PrintRelease.aspx?relid=286063,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 22,167.9 - 16,416.02 = 5,751.88, which gives 5,751.88 crore. The claimed 5,751.88 crore matches this value.
+CORRECT_VALUE: 5,751.88 crore
+VERDICT: CORRECT
+ERROR_TYPE: none	NdrFc"
+"SOURCE:
+(Thousands)
+| State/Union Territory | 1991 | 2001 | 2011 |
+|---|---|---|---|
+| Uttar Pradesh | 132,062 | 166,198 | 199,812 |
+| Uttarakhand | 7,051 | 8,489 | 10,086 |
+| West Bengal | 68,078 | 80,176 | 91,276 |
+
+QUESTION: By what percentage did West Bengal's population grow between 2001 and 2011, rounded to one decimal place?
+CLAIMED ANSWER: 34.1%","EXPLANATION: Recomputing, (91276 - 80176) / 80176 * 100 = 13.8445, which gives 13.8%. The claimed 34.1% does not match: it used the 1991 figure (68,078) as the base instead of the 2001 figure (80,176).
+CORRECT_VALUE: 13.8%
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference",wrong_reference,INCORRECT,real_world,,international,"RBI, Handbook of Statistics on Indian States 2024, Table 1: State-wise Total Population",https://website.rbi.org.in/documents/87730/116821515/1T_IndianStates2024.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (91,276 - 80,176) / 80,176 x 100 = 13.858%, which gives 13.9%. The claimed 34.1% does not match: it uses Uttar Pradesh's row instead of West Bengal.
+CORRECT_VALUE: 13.9%
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference(egt
+(egt
+
+(egt
+
+(egt
+
+EXPLANATION: Recomputing, (91,276 - 80,176) / 80,176 x 100 = 13.858%, which gives 13.9%. The claimed 34.1% does not match: it uses Uttar Pradesh's row instead of West Bengal.
+CORRECT_VALUE: 13.9%
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference(egt
+(egt
+
+(egt
+
+(egt"
+"SOURCE:
+| Financial Year | Volume (in Crore) | Value (in Lakh Crore) |
+|---|---|---|
+| FY 2021-22 | 7176.90 | 457.44 |
+| FY 2022-23 | 11369.56 | 587.39 |
+| FY 2023-24 | 16416.02 | 719.37 |
+| FY 2024-25 | 22167.90 | 849.12 |
+
+QUESTION: How many times larger was retail digital payment volume in FY 2024-25 than in FY 2021-22, rounded to two decimal places?
+CLAIMED ANSWER: 3.09 times","EXPLANATION: Recomputing, 22167.90 / 7176.90 = 3.08878, which gives 3.09 times. The claimed 3.09 times matches this value.
+CORRECT_VALUE: 3.09 times
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PIB, UPI emerges as world's largest real-time retail payment system (FY 2024-25), retail digital payments table",https://pib.gov.in/newsite/PrintRelease.aspx?relid=286063,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 22,167.9 / 7,176.9 = 3.0962, which gives 3.10 times. The claimed 3.09 times does not match: it truncates 3.0962 instead of rounding it (rounded to two decimal places gives 3.10 times).
+CORRECT_VALUE: 3.10 times
+VERDICT: INCORRECT
+ERROR_TYPE: rounding(egt"
+"SOURCE:
+(Volume in Lakh; Value in ₹ Crore)
+| | 2021-22 | 2021-22 | 2022-23 | 2022-23 | 2023-24 | 2023-24 |
+|---|---|---|---|---|---|---|
+| | Volume | Value | Volume | Value | Volume | Value |
+| Total Digital Payments (1+2+3+4+5) | 719768 | 174401233 | 1139382 | 208684872 | 1644302 | 242823799 |
+
+QUESTION: What was the volume of total digital payments in 2023-24 in crore transactions, rounded to two decimal places? (1 crore = 100 lakh)
+CLAIMED ANSWER: 1,644.30 crore","EXPLANATION: Recomputing, 1644302 / 100 = 16443, which gives 16,443.02 crore. The claimed 1,644.30 crore does not match: it divided lakh by 1000 instead of 100 to get crore.
+CORRECT_VALUE: 16,443.02 crore
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale",unit_scale,INCORRECT,real_world,,indian,"RBI, Handbook of Statistics on the Indian Economy, Table 58: Payment System Indicators",https://rbi.org.in/scripts/PublicationsView.aspx?id=23883,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 16,44,302 / 1,00,000 = 16.44302 crore, which gives 16.44 crore. The claimed 1,644.30 crore does not match: it treats 1 lakh as 1 crore.
+CORRECT_VALUE: 16.44 crore
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale	NdrFc"
+"SOURCE:
+Real GDP or GDP at Constant (2011-12) Prices in the year 2023-24 is estimated at ₹172.90 lakh crore, against the First Revised Estimates (FRE) of GDP for the year 2022-23 of ₹160.71 lakh crore.
+
+QUESTION: By how many ₹ lakh crore did real GDP (constant 2011-12 prices) rise from 2022-23 to 2023-24, rounded to two decimal places?
+CLAIMED ANSWER: ₹12.19 lakh crore","EXPLANATION: Recomputing, 172.90 - 160.71 = 12.19, which gives ₹12.19 lakh crore. The claimed ₹12.19 lakh crore matches this value.
+CORRECT_VALUE: ₹12.19 lakh crore
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)",https://pib.gov.in/PressReleasePage.aspx?PRID=2010223,"NdrFc
+
+ERSHEY
+
+EXPLANATION: Recomputing, 172.9 – 160.71 = 12.19 lakh crore, which gives ₹12.19 lakh crore. The claimed ₹12.19 lakh crore matches this value.
+CORRECT_VALUE: ₹12.19 lakh crore
+VERDICT: CORRECT
+ERROR_TYPE: none(egt
+(egt
+
+(egt
+
+(egt
+
+EXPLANATION: Recomputing, 172.9 – 160.71 = 12.19 lakh crore, which gives ₹12.19 lakh crore. The claimed ₹12.19 lakh crore matches this value.
+CORRECT_VALUE: ₹12.19 lakh crore
+VERDICT: CORRECT
+ERROR_TYPE: none"
+"SOURCE:
+Real GVA is estimated at ₹294.40 lakh crore in the year 2025-26, against ₹273.36 lakh crore in FY 2024-25.
+
+QUESTION: By how many ₹ lakh crore did real GVA increase from 2024-25 to 2025-26, rounded to two decimal places?
+CLAIMED ANSWER: ₹21.04 lakh crore","EXPLANATION: Recomputing, 294.40 - 273.36 = 21.04, which gives ₹21.04 lakh crore. The claimed ₹21.04 lakh crore matches this value.
+CORRECT_VALUE: ₹21.04 lakh crore
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PIB press release, New Series of National Accounts, base year 2022-23 (MoSPI)",https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&lang=2,"NdrFc
+
+ERSHEY
+
+EXPLANATION: Recomputing, 294.40 - 273.36 = 21.04 lakh crore, which gives ₹21.04 lakh crore. The claimed ₹21.04 lakh crore matches this value.
+CORRECT_VALUE: ₹21.04 lakh crore
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+(UPI payments columns only)
+| Year | Value (in ₹ billion) | Volume (in million) |
+|---|---|---|
+| 2020-21 | 41037 | 22331 |
+| 2021-22 | 84176 | 45968 |
+| 2022-23 | 139207 | 83751 |
+| 2023-24 | 199867 | 131165 |
+
+QUESTION: By how many million transactions did UPI volume increase from 2022-23 to 2023-24?
+CLAIMED ANSWER: 47,144 million","EXPLANATION: Recomputing, 131165 - 83751 = 47414, which gives 47,414 million. The claimed 47,144 million does not match: it transposed the 4 and 1 in the answer 47,414, writing 47,144.
+CORRECT_VALUE: 47,414 million
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition",digit_transposition,INCORRECT,real_world,,indian,"Economic Survey 2023-24, Statistical Appendix, Table 3.6: Rupay cards & UPI Payments (source: NPCI)",https://indiabudget.gov.in/economicsurvey/doc/stat/tab36.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 131,165 - 83,751 = 47,414 million, which gives 47,414 million. The claimed 47,144 million does not match: it swaps two adjacent digits of the correct value 47,414 million.
+CORRECT_VALUE: 47,414 million
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition	NdrFc"
+"SOURCE:
+(in Rs crore)
+| | Actuals 2023-24 | 2024-25 RE | 2025-26 BE |
+|---|---|---|---|
+| Total Expenditure | 44,43,447 | 47,16,487 | 50,65,345 |
+| Total Receipts* | 27,88,804 | 31,46,960 | 34,96,409 |
+
+QUESTION: By what percentage are Total Receipts projected to grow from 2024-25 RE to 2025-26 BE, rounded to one decimal place?
+CLAIMED ANSWER: 10.0%","EXPLANATION: Recomputing, (3496409 - 3146960) / 3146960 * 100 = 11.1043, which gives 11.1%. The claimed 10.0% does not match: it divided the change by the 2025-26 BE value (349449 / 3496409) instead of the 2024-25 RE base.
+CORRECT_VALUE: 11.1%
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base",percentage_base,INCORRECT,real_world,,indian,"PRS Legislative Research, Monthly Policy Review February 2025, Table 2: Union Budget highlights",https://prsindia.org/files/policy/policy_annual_policy_review/Monthly%20Policy%20Review/2025-02-01/MPR-Feb_2025.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (34,96,409 - 31,46,960) / 31,46,960 x 100 = 11.093%, which gives 11.1%. The claimed 10.0% does not match: it divides the growth into the 2024-25 RE figure instead of the base 2025-26 BE figure.
+CORRECT_VALUE: 11.1%
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_baseERSHEY"
+"SOURCE:
+GDP at Current Prices in Q3 of 2023-24 is estimated at ₹75.49 lakh crore, as against ₹68.58 lakh crore in Q3 of 2022-23.
+
+QUESTION: By how many ₹ lakh crore was GDP at current prices higher in Q3 of 2023-24 than in Q3 of 2022-23?
+CLAIMED ANSWER: ₹7.91 lakh crore","EXPLANATION: Recomputing, 75.49 - 68.58 = 6.91, which gives ₹6.91 lakh crore. The claimed ₹7.91 lakh crore does not match: it subtraction slip: forgot to borrow from the tens digit when computing 75.49 - 68.58, giving 7.91.
+CORRECT_VALUE: ₹6.91 lakh crore
+VERDICT: INCORRECT
+ERROR_TYPE: arithmetic",arithmetic,INCORRECT,real_world,,indian,"PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)",https://pib.gov.in/PressReleasePage.aspx?PRID=2010223,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 75.49 - 68.58 = 6.91, which gives ₹6.91 lakh crore. The claimed ₹7.91 lakh crore does not match: it swaps two adjacent digits of the correct value ₹6.91 lakh crore.
+CORRECT_VALUE: ₹6.91 lakh crore
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition	NdrFc"
+"SOURCE:
+(Volume in Lakh; Value in ₹ Crore)
+| | 2021-22 | 2021-22 | 2022-23 | 2022-23 | 2023-24 | 2023-24 |
+|---|---|---|---|---|---|---|
+| | Volume | Value | Volume | Value | Volume | Value |
+| Total Digital Payments (1+2+3+4+5) | 719768 | 174401233 | 1139382 | 208684872 | 1644302 | 242823799 |
+
+QUESTION: Express the total value of digital payments in 2022-23 in ₹ lakh crore, rounded to two decimal places. (1 lakh crore = 100000 crore)
+CLAIMED ANSWER: ₹20,868.49 lakh crore","EXPLANATION: Recomputing, 208684872 / 100000 = 2086.85, which gives ₹2,086.85 lakh crore. The claimed ₹20,868.49 lakh crore does not match: it divided crore by 10000 instead of 100000 to get lakh crore.
+CORRECT_VALUE: ₹2,086.85 lakh crore
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale",unit_scale,INCORRECT,real_world,,indian,"RBI, Handbook of Statistics on the Indian Economy, Table 58: Payment System Indicators",https://rbi.org.in/scripts/PublicationsView.aspx?id=23883,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 208,68,48,720 / 10,00,00,00,000 = 208.6849 lakh crore, which gives ₹208.68 lakh crore. The claimed ₹20,868.49 lakh crore does not match: it divides by 1,00,00,000 instead of 10,00,00,00,000 to convert to crore.
+CORRECT_VALUE: ₹208.68 lakh crore
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale(egt"
+"SOURCE:
+GDP at Constant (2011-12) Prices in Q3 of 2023-24 is estimated at ₹43.72 lakh crore, against ₹40.35 lakh crore in Q3 of 2022-23.
+
+QUESTION: By what percentage did GDP at constant prices grow in Q3 of 2023-24 over Q3 of 2022-23, rounded to one decimal place?
+CLAIMED ANSWER: 8.4%","EXPLANATION: Recomputing, (43.72 - 40.35) / 40.35 * 100 = 8.35192, which gives 8.4%. The claimed 8.4% matches this value.
+CORRECT_VALUE: 8.4%
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)",https://pib.gov.in/PressReleasePage.aspx?PRID=2010223,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (43.72 - 40.35) / 40.35 x 100 = 8.3533%, which gives 8.4%. The claimed 8.4% matches this value.
+CORRECT_VALUE: 8.4%
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+Nominal GDP or GDP at Current Prices in the year 2023-24 is estimated at ₹293.90 lakh crore, against the FRE of GDP for the year 2022-23 of ₹269.50 lakh crore.
+
+QUESTION: By what percentage did nominal GDP grow from 2022-23 to 2023-24, rounded to one decimal place?
+CLAIMED ANSWER: 8.3%","EXPLANATION: Recomputing, (293.90 - 269.50) / 269.50 * 100 = 9.0538, which gives 9.1%. The claimed 8.3% does not match: it divided the change by the 2023-24 value (24.40 / 293.90) instead of the 2022-23 base.
+CORRECT_VALUE: 9.1%
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base",percentage_base,INCORRECT,real_world,,indian,"PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)",https://pib.gov.in/PressReleasePage.aspx?PRID=2010223,"NdrFc
+
+ERSHEY
+
+EXPLANATION: Recomputing, (293.9 - 269.5) / 269.5 x 100 = 8.7178%, which gives 8.7%. The claimed 8.3% does not match: it is off by 0.4% because of a calculation slip.
+CORRECT_VALUE: 8.7%
+VERDICT: INCORRECT
+ERROR_TYPE: arithmetic(egt"
+"SOURCE:
+(UPI payments columns only)
+| Year | Value (in ₹ billion) | Volume (in million) |
+|---|---|---|
+| 2020-21 | 41037 | 22331 |
+| 2021-22 | 84176 | 45968 |
+| 2022-23 | 139207 | 83751 |
+| 2023-24 | 199867 | 131165 |
+
+QUESTION: How many times larger was UPI value in 2023-24 than in 2020-21, rounded to two decimal places?
+CLAIMED ANSWER: 4.87 times","EXPLANATION: Recomputing, 199867 / 41037 = 4.87041, which gives 4.87 times. The claimed 4.87 times matches this value.
+CORRECT_VALUE: 4.87 times
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"Economic Survey 2023-24, Statistical Appendix, Table 3.6: Rupay cards & UPI Payments (source: NPCI)",https://indiabudget.gov.in/economicsurvey/doc/stat/tab36.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 199,867 / 41,037 = 4.8711, which gives 4.87 times. The claimed 4.87 times matches this value.
+CORRECT_VALUE: 4.87 times
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+(in Rs crore)
+| | Actuals 2023-24 | 2024-25 RE | 2025-26 BE |
+|---|---|---|---|
+| Total Expenditure | 44,43,447 | 47,16,487 | 50,65,345 |
+| Total Receipts* | 27,88,804 | 31,46,960 | 34,96,409 |
+
+QUESTION: By what percentage does Total Expenditure in 2025-26 BE exceed 2023-24 Actuals, rounded to one decimal place?
+CLAIMED ANSWER: 14.0%","EXPLANATION: Recomputing, (5065345 - 4443447) / 4443447 * 100 = 13.9958, which gives 14.0%. The claimed 14.0% matches this value.
+CORRECT_VALUE: 14.0%
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PRS Legislative Research, Monthly Policy Review February 2025, Table 2: Union Budget highlights",https://prsindia.org/files/policy/policy_annual_policy_review/Monthly%20Policy%20Review/2025-02-01/MPR-Feb_2025.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, (50,65,345 - 44,43,447) / 44,43,447 x 100 = 13.973%, which gives 14.0%. The claimed 14.0% matches this value.
+CORRECT_VALUE: 14.0%
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+Nominal GDP or GDP at Current Prices is estimated to attain a level of ₹345.47 lakh crore in the year 2025-26, against ₹318.07 lakh crore in 2024-25.
+
+QUESTION: By what percentage did nominal GDP grow from 2024-25 to 2025-26, rounded to one decimal place?
+CLAIMED ANSWER: 8.6%","EXPLANATION: Recomputing, (345.47 - 318.07) / 318.07 * 100 = 8.61446, which gives 8.6%. The claimed 8.6% matches this value.
+CORRECT_VALUE: 8.6%
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PIB press release, New Series of National Accounts, base year 2022-23 (MoSPI)",https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&lang=2,"NdrFc
+
+ERSHEY
+
+EXPLANATION: Recomputing, (345.47 - 318.07) / 318.07 x 100 = 8.6113%, which gives 8.6%. The claimed 8.6% matches this value.
+CORRECT_VALUE: 8.6%
+VERDICT: CORRECT
+ERROR_TYPE: none(egt"
+"SOURCE:
+(in Rs crore)
+| | Actuals 2023-24 | 2024-25 RE | 2025-26 BE |
+|---|---|---|---|
+| Total Expenditure | 44,43,447 | 47,16,487 | 50,65,345 |
+| Total Receipts* | 27,88,804 | 31,46,960 | 34,96,409 |
+
+QUESTION: By how many Rs crore is Total Expenditure in 2025-26 BE higher than in 2024-25 RE?
+CLAIMED ANSWER: 3,48,858 crore","EXPLANATION: Recomputing, 5065345 - 4716487 = 348858, which gives 3,48,858 crore. The claimed 3,48,858 crore matches this value.
+CORRECT_VALUE: 3,48,858 crore
+VERDICT: CORRECT
+ERROR_TYPE: none",none,CORRECT,real_world,,indian,"PRS Legislative Research, Monthly Policy Review February 2025, Table 2: Union Budget highlights",https://prsindia.org/files/policy/policy_annual_policy_review/Monthly%20Policy%20Review/2025-02-01/MPR-Feb_2025.pdf,"NdrFc
+
+	NdrFc
+
+EXPLANATION: Recomputing, 50,65,345 - 31,46,960 = 19,18,385 crore, which gives 19,18,385 crore. The claimed 3,48,858 crore does not match: it swaps two adjacent digits of the correct value 19,18,385 crore.
+CORRECT_VALUE: 19,18,385 crore
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition	NdrFc"

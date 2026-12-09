@@ -1,0 +1,10 @@
+model,test,n,format_ok,verdict_acc,error_type_acc,value_acc,false_alarm_rate,miss_rate,predictions
+base,test,600,98.8,71.5,32.8,48.7,35.0,24.2,results/predictions_final_baseline_qwen3-4b.csv
+v2,test,600,100.0,85.8,55.6,65.3,16.7,12.5,results/predictions_final_v2_finetuned.csv
+v3,test,600,100.0,87.0,74.7,70.0,14.6,11.9,results/predictions_v3__test.csv
+base,layouts,600,99.5,80.0,36.9,57.2,22.9,17.8,results/predictions_base__test_layouts.csv
+v2,layouts,600,99.8,85.8,55.3,65.0,18.3,11.4,results/predictions_v2__test_layouts.csv
+v3,layouts,600,100.0,89.8,73.9,70.7,12.1,8.9,results/predictions_v3__test_layouts.csv
+base,realworld,26,100.0,80.8,42.9,73.1,8.3,28.6,results/predictions_base__realworld_test.csv
+v2,realworld,26,96.2,88.5,57.1,65.4,16.7,7.1,results/predictions_v2__realworld_test.csv
+v3,realworld,26,100.0,88.5,64.3,76.9,0.0,21.4,results/predictions_v3__realworld_test.csv

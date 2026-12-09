@@ -1,0 +1,430 @@
+# Real-world test claims for the Numeric Fact-Checker
+#
+# 26 claims: 12 CORRECT, 14 INCORRECT. All sources are published Indian government / RBI / CAG / PRS tables or press notes.
+# Source tables are trimmed to the rows and columns needed (columns that state the answer directly were dropped).
+# Amounts follow the source's own grouping (Indian lakh/crore grouping where the source uses it).
+# Every CORRECT_VALUE and every wrong number was recomputed from the WORKING line before writing this file.
+#
+# Fields: SOURCE_NAME, SOURCE_URL, SOURCE, QUESTION, CLAIMED ANSWER, CORRECT_VALUE, WORKING, VERDICT, ERROR_TYPE, ERROR_NOTE
+
+### 1
+SOURCE_NAME: CAG, State Finances Audit Report for the year ended 31 March 2024, Table 1.1
+SOURCE_URL: https://cag.gov.in/uploads/download_audit_report/2025/5-Chapter-1-068c3f9bee2bf88.76982778.pdf
+SOURCE:
+(₹ in crore)
+| Year | 2019-20 | 2020-21 | 2021-22 | 2022-23 | 2023-24 |
+|---|---|---|---|---|---|
+| GDP (2011-12 Series) | 2,01,03,593 | 1,98,54,096 | 2,35,97,399 | 2,69,49,646 (1st RE) | 2,95,35,667 (PE) |
+| GVA | 1,83,81,117 | 1,82,10,997 | 2,16,35,584 | 2,46,59,041 | 2,67,62,147 |
+QUESTION: By how many ₹ crore did GDP at current prices increase from 2022-23 to 2023-24?
+CLAIMED ANSWER: 25,68,021 crore
+CORRECT_VALUE: 25,86,021 crore
+WORKING: 29535667 - 26949646
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition
+ERROR_NOTE: transposed the 8 and 6 in the answer 25,86,021, writing 25,68,021
+
+### 2
+SOURCE_NAME: PIB press release, New Series of National Accounts, base year 2022-23 (MoSPI)
+SOURCE_URL: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&lang=2
+SOURCE:
+Real GVA is estimated at ₹294.40 lakh crore in the year 2025-26, against ₹273.36 lakh crore in FY 2024-25.
+QUESTION: By what percentage did real GVA grow from 2024-25 to 2025-26, rounded to one decimal place?
+CLAIMED ANSWER: 7.6%
+CORRECT_VALUE: 7.7%
+WORKING: (294.40 - 273.36) / 273.36 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: rounding
+ERROR_NOTE: truncated 7.697 to 7.6 instead of rounding up to 7.7
+
+### 3
+SOURCE_NAME: RBI, Handbook of Statistics on Indian States 2024, Table 1: State-wise Total Population
+SOURCE_URL: https://website.rbi.org.in/documents/87730/116821515/1T_IndianStates2024.pdf
+SOURCE:
+(Thousands)
+| State/Union Territory | 1991 | 2001 | 2011 |
+|---|---|---|---|
+| Uttar Pradesh | 132,062 | 166,198 | 199,812 |
+| Uttarakhand | 7,051 | 8,489 | 10,086 |
+| West Bengal | 68,078 | 80,176 | 91,276 |
+QUESTION: By how many thousand people did Uttar Pradesh's population grow between 2001 and 2011?
+CLAIMED ANSWER: 33,614 thousand
+CORRECT_VALUE: 33,614 thousand
+WORKING: 199812 - 166198
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 4
+SOURCE_NAME: CAG, State Finances Audit Report for the year ended 31 March 2024, Table 1.1
+SOURCE_URL: https://cag.gov.in/uploads/download_audit_report/2025/5-Chapter-1-068c3f9bee2bf88.76982778.pdf
+SOURCE:
+(₹ in crore)
+| Year | 2019-20 | 2020-21 | 2021-22 | 2022-23 | 2023-24 |
+|---|---|---|---|---|---|
+| GDP (2011-12 Series) | 2,01,03,593 | 1,98,54,096 | 2,35,97,399 | 2,69,49,646 (1st RE) | 2,95,35,667 (PE) |
+| GVA | 1,83,81,117 | 1,82,10,997 | 2,16,35,584 | 2,46,59,041 | 2,67,62,147 |
+QUESTION: By how many ₹ crore did GVA increase from 2022-23 to 2023-24?
+CLAIMED ANSWER: 21,03,106 crore
+CORRECT_VALUE: 21,03,106 crore
+WORKING: 26762147 - 24659041
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 5
+SOURCE_NAME: CAG, State Finances Audit Report for the year ended 31 March 2024, Table 1.1
+SOURCE_URL: https://cag.gov.in/uploads/download_audit_report/2025/5-Chapter-1-068c3f9bee2bf88.76982778.pdf
+SOURCE:
+(₹ in crore)
+| Year | 2019-20 | 2020-21 | 2021-22 | 2022-23 | 2023-24 |
+|---|---|---|---|---|---|
+| GDP (2011-12 Series) | 2,01,03,593 | 1,98,54,096 | 2,35,97,399 | 2,69,49,646 (1st RE) | 2,95,35,667 (PE) |
+| GVA | 1,83,81,117 | 1,82,10,997 | 2,16,35,584 | 2,46,59,041 | 2,67,62,147 |
+QUESTION: By what percentage did GDP at current prices grow from 2020-21 to 2021-22, rounded to one decimal place?
+CLAIMED ANSWER: 17.4%
+CORRECT_VALUE: 18.9%
+WORKING: (23597399 - 19854096) / 19854096 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference
+ERROR_NOTE: used 2019-20 GDP (2,01,03,593) as the base instead of 2020-21 GDP (1,98,54,096)
+
+### 6
+SOURCE_NAME: RBI, Handbook of Statistics on Indian States 2024, Table 1: State-wise Total Population
+SOURCE_URL: https://website.rbi.org.in/documents/87730/116821515/1T_IndianStates2024.pdf
+SOURCE:
+(Thousands)
+| State/Union Territory | 1991 | 2001 | 2011 |
+|---|---|---|---|
+| Uttar Pradesh | 132,062 | 166,198 | 199,812 |
+| Uttarakhand | 7,051 | 8,489 | 10,086 |
+| West Bengal | 68,078 | 80,176 | 91,276 |
+QUESTION: By what percentage did Uttarakhand's population grow between 2001 and 2011, rounded to one decimal place?
+CLAIMED ANSWER: 18.8%
+CORRECT_VALUE: 18.8%
+WORKING: (10086 - 8489) / 8489 * 100
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 7
+SOURCE_NAME: PIB, UPI emerges as world's largest real-time retail payment system (FY 2024-25), retail digital payments table
+SOURCE_URL: https://pib.gov.in/newsite/PrintRelease.aspx?relid=286063
+SOURCE:
+| Financial Year | Volume (in Crore) | Value (in Lakh Crore) |
+|---|---|---|
+| FY 2021-22 | 7176.90 | 457.44 |
+| FY 2022-23 | 11369.56 | 587.39 |
+| FY 2023-24 | 16416.02 | 719.37 |
+| FY 2024-25 | 22167.90 | 849.12 |
+QUESTION: What was the average value per retail digital payment transaction in FY 2024-25, in rupees, rounded to the nearest rupee? (1 lakh crore = 100000 crore)
+CLAIMED ANSWER: ₹383
+CORRECT_VALUE: ₹3,830
+WORKING: 849.12 * 100000 / 22167.90
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale
+ERROR_NOTE: used a factor of 10000 instead of 100000 to convert lakh crore into crore
+
+### 8
+SOURCE_NAME: Economic Survey 2023-24, Statistical Appendix, Table 3.6: Rupay cards & UPI Payments (source: NPCI)
+SOURCE_URL: https://indiabudget.gov.in/economicsurvey/doc/stat/tab36.pdf
+SOURCE:
+(UPI payments columns only)
+| Year | Value (in ₹ billion) | Volume (in million) |
+|---|---|---|
+| 2020-21 | 41037 | 22331 |
+| 2021-22 | 84176 | 45968 |
+| 2022-23 | 139207 | 83751 |
+| 2023-24 | 199867 | 131165 |
+QUESTION: By what percentage did UPI volume grow from 2021-22 to 2022-23, rounded to one decimal place?
+CLAIMED ANSWER: 45.1%
+CORRECT_VALUE: 82.2%
+WORKING: (83751 - 45968) / 45968 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base
+ERROR_NOTE: divided the change by the 2022-23 volume (37783 / 83751) instead of the 2021-22 base
+
+### 9
+SOURCE_NAME: Delhi Directorate of Economics & Statistics, State Domestic Product of Delhi 2011-12 to 2024-25, Executive Summary
+SOURCE_URL: https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/sdp_of_delhi_3.pdf
+SOURCE:
+The GSDP of Delhi at Current Prices is expected to increase from ₹ 343798 Crore in 2011-12 to ₹ 1112905 Crore in 2023-24 and ₹ 1215003 Crore in 2024-25 signifying an annual average growth rate of 10.34% (2011-12 to 2024-25).
+QUESTION: By how many ₹ crore did Delhi's GSDP at current prices increase from 2023-24 to 2024-25?
+CLAIMED ANSWER: 102198 crore
+CORRECT_VALUE: 102098 crore
+WORKING: 1215003 - 1112905
+VERDICT: INCORRECT
+ERROR_TYPE: arithmetic
+ERROR_NOTE: subtraction slip: wrote 102198 instead of 102098 (error in the hundreds digit)
+
+### 10
+SOURCE_NAME: RBI, Handbook of Statistics on the Indian Economy, Table 58: Payment System Indicators
+SOURCE_URL: https://rbi.org.in/scripts/PublicationsView.aspx?id=23883
+SOURCE:
+(Volume in Lakh; Value in ₹ Crore)
+| | 2021-22 | 2021-22 | 2022-23 | 2022-23 | 2023-24 | 2023-24 |
+|---|---|---|---|---|---|---|
+| | Volume | Value | Volume | Value | Volume | Value |
+| Total Digital Payments (1+2+3+4+5) | 719768 | 174401233 | 1139382 | 208684872 | 1644302 | 242823799 |
+QUESTION: By what percentage did the value of total digital payments grow from 2022-23 to 2023-24, rounded to one decimal place?
+CLAIMED ANSWER: 16.3%
+CORRECT_VALUE: 16.4%
+WORKING: (242823799 - 208684872) / 208684872 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: rounding
+ERROR_NOTE: truncated 16.359 to 16.3 instead of rounding up to 16.4
+
+### 11
+SOURCE_NAME: PIB, UPI emerges as world's largest real-time retail payment system (FY 2024-25), retail digital payments table
+SOURCE_URL: https://pib.gov.in/newsite/PrintRelease.aspx?relid=286063
+SOURCE:
+| Financial Year | Volume (in Crore) | Value (in Lakh Crore) |
+|---|---|---|
+| FY 2021-22 | 7176.90 | 457.44 |
+| FY 2022-23 | 11369.56 | 587.39 |
+| FY 2023-24 | 16416.02 | 719.37 |
+| FY 2024-25 | 22167.90 | 849.12 |
+QUESTION: By how many crore transactions did retail digital payment volume rise from FY 2023-24 to FY 2024-25, rounded to two decimal places?
+CLAIMED ANSWER: 5751.88 crore
+CORRECT_VALUE: 5751.88 crore
+WORKING: 22167.90 - 16416.02
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 12
+SOURCE_NAME: RBI, Handbook of Statistics on Indian States 2024, Table 1: State-wise Total Population
+SOURCE_URL: https://website.rbi.org.in/documents/87730/116821515/1T_IndianStates2024.pdf
+SOURCE:
+(Thousands)
+| State/Union Territory | 1991 | 2001 | 2011 |
+|---|---|---|---|
+| Uttar Pradesh | 132,062 | 166,198 | 199,812 |
+| Uttarakhand | 7,051 | 8,489 | 10,086 |
+| West Bengal | 68,078 | 80,176 | 91,276 |
+QUESTION: By what percentage did West Bengal's population grow between 2001 and 2011, rounded to one decimal place?
+CLAIMED ANSWER: 34.1%
+CORRECT_VALUE: 13.8%
+WORKING: (91276 - 80176) / 80176 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: wrong_reference
+ERROR_NOTE: used the 1991 figure (68,078) as the base instead of the 2001 figure (80,176)
+
+### 13
+SOURCE_NAME: PIB, UPI emerges as world's largest real-time retail payment system (FY 2024-25), retail digital payments table
+SOURCE_URL: https://pib.gov.in/newsite/PrintRelease.aspx?relid=286063
+SOURCE:
+| Financial Year | Volume (in Crore) | Value (in Lakh Crore) |
+|---|---|---|
+| FY 2021-22 | 7176.90 | 457.44 |
+| FY 2022-23 | 11369.56 | 587.39 |
+| FY 2023-24 | 16416.02 | 719.37 |
+| FY 2024-25 | 22167.90 | 849.12 |
+QUESTION: How many times larger was retail digital payment volume in FY 2024-25 than in FY 2021-22, rounded to two decimal places?
+CLAIMED ANSWER: 3.09 times
+CORRECT_VALUE: 3.09 times
+WORKING: 22167.90 / 7176.90
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 14
+SOURCE_NAME: RBI, Handbook of Statistics on the Indian Economy, Table 58: Payment System Indicators
+SOURCE_URL: https://rbi.org.in/scripts/PublicationsView.aspx?id=23883
+SOURCE:
+(Volume in Lakh; Value in ₹ Crore)
+| | 2021-22 | 2021-22 | 2022-23 | 2022-23 | 2023-24 | 2023-24 |
+|---|---|---|---|---|---|---|
+| | Volume | Value | Volume | Value | Volume | Value |
+| Total Digital Payments (1+2+3+4+5) | 719768 | 174401233 | 1139382 | 208684872 | 1644302 | 242823799 |
+QUESTION: What was the volume of total digital payments in 2023-24 in crore transactions, rounded to two decimal places? (1 crore = 100 lakh)
+CLAIMED ANSWER: 1,644.30 crore
+CORRECT_VALUE: 16,443.02 crore
+WORKING: 1644302 / 100
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale
+ERROR_NOTE: divided lakh by 1000 instead of 100 to get crore
+
+### 15
+SOURCE_NAME: PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)
+SOURCE_URL: https://pib.gov.in/PressReleasePage.aspx?PRID=2010223
+SOURCE:
+Real GDP or GDP at Constant (2011-12) Prices in the year 2023-24 is estimated at ₹172.90 lakh crore, against the First Revised Estimates (FRE) of GDP for the year 2022-23 of ₹160.71 lakh crore.
+QUESTION: By how many ₹ lakh crore did real GDP (constant 2011-12 prices) rise from 2022-23 to 2023-24, rounded to two decimal places?
+CLAIMED ANSWER: ₹12.19 lakh crore
+CORRECT_VALUE: ₹12.19 lakh crore
+WORKING: 172.90 - 160.71
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 16
+SOURCE_NAME: PIB press release, New Series of National Accounts, base year 2022-23 (MoSPI)
+SOURCE_URL: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&lang=2
+SOURCE:
+Real GVA is estimated at ₹294.40 lakh crore in the year 2025-26, against ₹273.36 lakh crore in FY 2024-25.
+QUESTION: By how many ₹ lakh crore did real GVA increase from 2024-25 to 2025-26, rounded to two decimal places?
+CLAIMED ANSWER: ₹21.04 lakh crore
+CORRECT_VALUE: ₹21.04 lakh crore
+WORKING: 294.40 - 273.36
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 17
+SOURCE_NAME: Economic Survey 2023-24, Statistical Appendix, Table 3.6: Rupay cards & UPI Payments (source: NPCI)
+SOURCE_URL: https://indiabudget.gov.in/economicsurvey/doc/stat/tab36.pdf
+SOURCE:
+(UPI payments columns only)
+| Year | Value (in ₹ billion) | Volume (in million) |
+|---|---|---|
+| 2020-21 | 41037 | 22331 |
+| 2021-22 | 84176 | 45968 |
+| 2022-23 | 139207 | 83751 |
+| 2023-24 | 199867 | 131165 |
+QUESTION: By how many million transactions did UPI volume increase from 2022-23 to 2023-24?
+CLAIMED ANSWER: 47,144 million
+CORRECT_VALUE: 47,414 million
+WORKING: 131165 - 83751
+VERDICT: INCORRECT
+ERROR_TYPE: digit_transposition
+ERROR_NOTE: transposed the 4 and 1 in the answer 47,414, writing 47,144
+
+### 18
+SOURCE_NAME: PRS Legislative Research, Monthly Policy Review February 2025, Table 2: Union Budget highlights
+SOURCE_URL: https://prsindia.org/files/policy/policy_annual_policy_review/Monthly%20Policy%20Review/2025-02-01/MPR-Feb_2025.pdf
+SOURCE:
+(in Rs crore)
+| | Actuals 2023-24 | 2024-25 RE | 2025-26 BE |
+|---|---|---|---|
+| Total Expenditure | 44,43,447 | 47,16,487 | 50,65,345 |
+| Total Receipts* | 27,88,804 | 31,46,960 | 34,96,409 |
+QUESTION: By what percentage are Total Receipts projected to grow from 2024-25 RE to 2025-26 BE, rounded to one decimal place?
+CLAIMED ANSWER: 10.0%
+CORRECT_VALUE: 11.1%
+WORKING: (3496409 - 3146960) / 3146960 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base
+ERROR_NOTE: divided the change by the 2025-26 BE value (349449 / 3496409) instead of the 2024-25 RE base
+
+### 19
+SOURCE_NAME: PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)
+SOURCE_URL: https://pib.gov.in/PressReleasePage.aspx?PRID=2010223
+SOURCE:
+GDP at Current Prices in Q3 of 2023-24 is estimated at ₹75.49 lakh crore, as against ₹68.58 lakh crore in Q3 of 2022-23.
+QUESTION: By how many ₹ lakh crore was GDP at current prices higher in Q3 of 2023-24 than in Q3 of 2022-23?
+CLAIMED ANSWER: ₹7.91 lakh crore
+CORRECT_VALUE: ₹6.91 lakh crore
+WORKING: 75.49 - 68.58
+VERDICT: INCORRECT
+ERROR_TYPE: arithmetic
+ERROR_NOTE: subtraction slip: forgot to borrow from the tens digit when computing 75.49 - 68.58, giving 7.91
+
+### 20
+SOURCE_NAME: RBI, Handbook of Statistics on the Indian Economy, Table 58: Payment System Indicators
+SOURCE_URL: https://rbi.org.in/scripts/PublicationsView.aspx?id=23883
+SOURCE:
+(Volume in Lakh; Value in ₹ Crore)
+| | 2021-22 | 2021-22 | 2022-23 | 2022-23 | 2023-24 | 2023-24 |
+|---|---|---|---|---|---|---|
+| | Volume | Value | Volume | Value | Volume | Value |
+| Total Digital Payments (1+2+3+4+5) | 719768 | 174401233 | 1139382 | 208684872 | 1644302 | 242823799 |
+QUESTION: Express the total value of digital payments in 2022-23 in ₹ lakh crore, rounded to two decimal places. (1 lakh crore = 100000 crore)
+CLAIMED ANSWER: ₹20,868.49 lakh crore
+CORRECT_VALUE: ₹2,086.85 lakh crore
+WORKING: 208684872 / 100000
+VERDICT: INCORRECT
+ERROR_TYPE: unit_scale
+ERROR_NOTE: divided crore by 10000 instead of 100000 to get lakh crore
+
+### 21
+SOURCE_NAME: PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)
+SOURCE_URL: https://pib.gov.in/PressReleasePage.aspx?PRID=2010223
+SOURCE:
+GDP at Constant (2011-12) Prices in Q3 of 2023-24 is estimated at ₹43.72 lakh crore, against ₹40.35 lakh crore in Q3 of 2022-23.
+QUESTION: By what percentage did GDP at constant prices grow in Q3 of 2023-24 over Q3 of 2022-23, rounded to one decimal place?
+CLAIMED ANSWER: 8.4%
+CORRECT_VALUE: 8.4%
+WORKING: (43.72 - 40.35) / 40.35 * 100
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 22
+SOURCE_NAME: PIB press note, Provisional/Advance Estimates of GDP 2023-24 (Ministry of Statistics & Programme Implementation)
+SOURCE_URL: https://pib.gov.in/PressReleasePage.aspx?PRID=2010223
+SOURCE:
+Nominal GDP or GDP at Current Prices in the year 2023-24 is estimated at ₹293.90 lakh crore, against the FRE of GDP for the year 2022-23 of ₹269.50 lakh crore.
+QUESTION: By what percentage did nominal GDP grow from 2022-23 to 2023-24, rounded to one decimal place?
+CLAIMED ANSWER: 8.3%
+CORRECT_VALUE: 9.1%
+WORKING: (293.90 - 269.50) / 269.50 * 100
+VERDICT: INCORRECT
+ERROR_TYPE: percentage_base
+ERROR_NOTE: divided the change by the 2023-24 value (24.40 / 293.90) instead of the 2022-23 base
+
+### 23
+SOURCE_NAME: Economic Survey 2023-24, Statistical Appendix, Table 3.6: Rupay cards & UPI Payments (source: NPCI)
+SOURCE_URL: https://indiabudget.gov.in/economicsurvey/doc/stat/tab36.pdf
+SOURCE:
+(UPI payments columns only)
+| Year | Value (in ₹ billion) | Volume (in million) |
+|---|---|---|
+| 2020-21 | 41037 | 22331 |
+| 2021-22 | 84176 | 45968 |
+| 2022-23 | 139207 | 83751 |
+| 2023-24 | 199867 | 131165 |
+QUESTION: How many times larger was UPI value in 2023-24 than in 2020-21, rounded to two decimal places?
+CLAIMED ANSWER: 4.87 times
+CORRECT_VALUE: 4.87 times
+WORKING: 199867 / 41037
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 24
+SOURCE_NAME: PRS Legislative Research, Monthly Policy Review February 2025, Table 2: Union Budget highlights
+SOURCE_URL: https://prsindia.org/files/policy/policy_annual_policy_review/Monthly%20Policy%20Review/2025-02-01/MPR-Feb_2025.pdf
+SOURCE:
+(in Rs crore)
+| | Actuals 2023-24 | 2024-25 RE | 2025-26 BE |
+|---|---|---|---|
+| Total Expenditure | 44,43,447 | 47,16,487 | 50,65,345 |
+| Total Receipts* | 27,88,804 | 31,46,960 | 34,96,409 |
+QUESTION: By what percentage does Total Expenditure in 2025-26 BE exceed 2023-24 Actuals, rounded to one decimal place?
+CLAIMED ANSWER: 14.0%
+CORRECT_VALUE: 14.0%
+WORKING: (5065345 - 4443447) / 4443447 * 100
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 25
+SOURCE_NAME: PIB press release, New Series of National Accounts, base year 2022-23 (MoSPI)
+SOURCE_URL: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&lang=2
+SOURCE:
+Nominal GDP or GDP at Current Prices is estimated to attain a level of ₹345.47 lakh crore in the year 2025-26, against ₹318.07 lakh crore in 2024-25.
+QUESTION: By what percentage did nominal GDP grow from 2024-25 to 2025-26, rounded to one decimal place?
+CLAIMED ANSWER: 8.6%
+CORRECT_VALUE: 8.6%
+WORKING: (345.47 - 318.07) / 318.07 * 100
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -
+
+### 26
+SOURCE_NAME: PRS Legislative Research, Monthly Policy Review February 2025, Table 2: Union Budget highlights
+SOURCE_URL: https://prsindia.org/files/policy/policy_annual_policy_review/Monthly%20Policy%20Review/2025-02-01/MPR-Feb_2025.pdf
+SOURCE:
+(in Rs crore)
+| | Actuals 2023-24 | 2024-25 RE | 2025-26 BE |
+|---|---|---|---|
+| Total Expenditure | 44,43,447 | 47,16,487 | 50,65,345 |
+| Total Receipts* | 27,88,804 | 31,46,960 | 34,96,409 |
+QUESTION: By how many Rs crore is Total Expenditure in 2025-26 BE higher than in 2024-25 RE?
+CLAIMED ANSWER: 3,48,858 crore
+CORRECT_VALUE: 3,48,858 crore
+WORKING: 5065345 - 4716487
+VERDICT: CORRECT
+ERROR_TYPE: none
+ERROR_NOTE: -

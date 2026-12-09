@@ -17,58 +17,79 @@ tags:
 - autoscientist
 ---
 
-# Numeric Fact-Checker (Qwen3-4B LoRA, v2)
+# Numeric Fact-Checker (Qwen3-4B LoRA, v3)
 
 A small model that **checks a numeric claim against a source table or passage**. Given the source,
 a question and a claimed answer, it recomputes the figure, says whether the claim is right, names
 the type of mistake if it is wrong, and gives the correct value.
 
-It is built for the errors that slip into financial reports, invoices and AI-generated documents:
-calculation slips, percentages on the wrong base, bad rounding, lakh/crore vs million confusion,
-values read from the wrong row, and swapped digits.
+It is built for the errors that slip into financial reports, government statistics, invoices and
+AI-generated documents: calculation slips, percentages on the wrong base, bad rounding, lakh/crore vs
+million confusion, values read from the wrong row or column, and swapped digits.
 
 - **Base model:** [Qwen/Qwen3-4B-Base](https://huggingface.co/Qwen/Qwen3-4B-Base)
-- **Adapter:** LoRA (r = 32, alpha = 64), trained with Adaption's AutoScientist
+- **Adapter:** LoRA (r = 64, alpha = 128), trained with Adaption's AutoScientist
 - **Code, data and evaluation:** https://github.com/Padmini-Matam/numeric-fact-checker
 - **Also on Kaggle:** https://www.kaggle.com/models/padminimatam/numeric-fact-checker-qwen3-4b
-- **Author:** Matam Padmini — built for the Adaption *Adaptive Intelligence Challenge* (Dec 2026)
+- **Author:** Matam Padmini, built for the Adaption *Adaptive Intelligence Challenge* (Dec 2026)
 
 ## Results
 
-Both models answered the **same 600 held-out claims** (never used in training), with greedy
-decoding, and were scored automatically by `eval_core.py`. The baseline was given the task
-instructions **and three worked examples**; the fine-tuned model got only the bare question.
+Three test sets, none used in training. The base model got the task instructions **and three worked
+examples**; the fine-tuned models got only the bare question. Greedy decoding; every answer scored
+automatically by `eval_core.py`.
 
-![Results](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_v2/resolve/main/results.png)
+![Results](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_v3_augm/resolve/main/results.png)
 
-| Metric | Qwen3-4B-Base (instructions + 3 examples) | **This model** | Change |
+| Test set | Metric | Qwen3-4B-Base | v2 | **v3 (this model)** |
+|---|---|---|---|---|
+| **Generated** (600 claims) | Verdict accuracy | 71.5% | 85.8% | **87.0%** |
+| | Error-type accuracy | 32.8% | 55.6% | **74.7%** |
+| | Corrected-value accuracy | 48.7% | 65.3% | **70.0%** |
+| | False alarms ↓ | 35.0% | 16.7% | **14.6%** |
+| | Misses ↓ | 24.2% | 12.5% | **11.9%** |
+| **New layouts** (600 claims) | Verdict accuracy | 80.0% | 85.8% | **89.8%** |
+| | Error-type accuracy | 36.9% | 55.3% | **73.9%** |
+| | Corrected-value accuracy | 57.2% | 65.0% | **70.7%** |
+| | False alarms ↓ | 22.9% | 18.3% | **12.1%** |
+| | Misses ↓ | 17.8% | 11.4% | **8.9%** |
+| **Real-world** (26 claims) | Verdict accuracy | 80.8% | **88.5%** | **88.5%** |
+| | Error-type accuracy | 42.9% | 57.1% | **64.3%** |
+| | Corrected-value accuracy | 73.1% | 65.4% | **76.9%** |
+| | False alarms ↓ | 8.3% | 16.7% | **0.0%** |
+| | Misses ↓ | 28.6% | **7.1%** | 21.4% |
+
+- **Generated:** 600 claims in the training style. **New layouts:** 600 claims with tables that are
+  tab-separated, space-aligned, transposed, written as passages, with titles dropped or units moved to a note.
+- **Real-world:** 26 claims written by hand from published tables and press notes (CAG, RBI, PIB/MoSPI,
+  Economic Survey, PRS, Delhi DES), with mistakes added by hand. Small, so read it as a sanity check.
+
+**Is the gain real?** Paired exact McNemar tests on the same rows:
+
+| Comparison | Verdict | Error type | Corrected value |
 |---|---|---|---|
-| Verdict accuracy (CORRECT vs INCORRECT) | 71.5% | **85.8%** | +14.3 |
-| Error-type accuracy (on incorrect claims) | 32.8% | **55.6%** | +22.8 |
-| Corrected-value accuracy | 48.7% | **65.3%** | +16.6 |
-| False-alarm rate (correct claims flagged) ↓ | 35.0% | **16.7%** | −18.3 |
-| Miss rate (wrong claims accepted) ↓ | 24.2% | **12.5%** | −11.7 |
-| Output format followed | 98.8% | **100%** | |
+| v3 vs base, generated | +15.5 pts, p ≈ 9 × 10⁻¹⁵ | +41.9 pts, p ≈ 2 × 10⁻³¹ | +21.3 pts, p ≈ 4 × 10⁻²⁶ |
+| v3 vs base, new layouts | +9.8 pts, p ≈ 3 × 10⁻⁸ | +37.0 pts, p ≈ 3 × 10⁻²⁶ | +13.5 pts, p ≈ 4 × 10⁻¹² |
+| v3 vs v2, generated | +1.2 pts, p = 0.44 (not significant) | +19.1 pts, p ≈ 1 × 10⁻¹³ | +4.7 pts, p = 0.002 |
+| v3 vs v2, new layouts | +4.0 pts, p = 0.003 | +18.6 pts, p ≈ 2 × 10⁻¹¹ | +5.7 pts, p ≈ 2 × 10⁻⁴ |
 
-The gain is not noise: on verdicts the model fixed 112 cases the baseline got wrong and broke 26
-(exact McNemar test, p ≈ 6 × 10⁻¹⁴); a bootstrap 95% interval for the verdict gain is +10.7 to
-+18.0 points.
+On the real-world set none of the differences is significant (26 claims is too few), but the
+direction matches the larger sets.
 
-### By error type (baseline → this model)
+### By error type, generated test set (base → v3)
 
 | Gold label | n | Verdict acc. | Error-type acc. | Value acc. |
 |---|---|---|---|---|
-| `none` (claim is correct) | 240 | 65.0 → **83.3** | – | 65.0 → **83.3** |
-| `unit_scale` | 60 | 46.7 → **100.0** | 36.7 → **95.0** | 20.0 → **76.7** |
-| `rounding` | 60 | 66.7 → **78.3** | 31.7 → **63.3** | 46.7 → **61.7** |
-| `wrong_reference` | 60 | 85.0 → **91.7** | 16.7 → **60.0** | 38.3 → **43.3** |
-| `digit_transposition` | 60 | 75.0 → **83.3** | 0.0 → **36.7** | 45.0 → **56.7** |
-| `percentage_base` | 60 | 95.0 → **98.3** | 83.3 → 50.0 | 46.7 → **48.3** |
-| `arithmetic` | 60 | 86.7 → 73.3 | 28.3 → 28.3 | 30.0 → **33.3** |
+| `none` (claim is correct) | 240 | 65.0 → **85.4** | – | 65.0 → **85.4** |
+| `unit_scale` | 60 | 46.7 → **98.3** | 36.7 → **98.3** | 20.0 → **80.0** |
+| `rounding` | 60 | 66.7 → **85.0** | 31.7 → **81.7** | 46.7 → **70.0** |
+| `percentage_base` | 60 | 95.0 → 91.7 | 83.3 → **85.0** | 46.7 → **50.0** |
+| `wrong_reference` | 60 | 85.0 → **90.0** | 16.7 → **78.3** | 38.3 → **48.3** |
+| `digit_transposition` | 60 | 75.0 → **81.7** | 0.0 → **53.3** | 45.0 → **58.3** |
+| `arithmetic` | 60 | 86.7 → 81.7 | 28.3 → **51.7** | 30.0 → **51.7** |
 
-Strongest on unit and scale errors (including Indian lakh/crore formats). Weakest on small
-arithmetic slips, where the verdict is worse than the baseline's; and it names `percentage_base`
-less often than the baseline even though it catches 98% of those claims as wrong.
+Strongest on unit and scale errors, including Indian lakh/crore formats. Small arithmetic slips are
+still the hardest: the base model flags slightly more of them as wrong, though v3 names them far better.
 
 ## How to use
 
@@ -76,7 +97,7 @@ Send the question **without a system prompt**, exactly in this format:
 
 ```
 SOURCE:
-<markdown table or short passage>
+<table or short passage>
 
 QUESTION: <question about a derived figure>
 CLAIMED ANSWER: <number with unit>
@@ -98,7 +119,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 BASE = "Qwen/Qwen3-4B-Base"
-ADAPTER = "Padmini1/adaption_numeric_fact_checker_v2"
+ADAPTER = "Padmini1/adaption_numeric_fact_checker_v3_augm"
 
 tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float16, device_map="auto")
@@ -121,86 +142,89 @@ reply = tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
 # read the four fields; ignore anything else the model writes around them
 fields = {k: (m.group(1).strip() if (m := re.search(rf"{k}\s*:\s*(.+)", reply)) else None)
           for k in ["EXPLANATION", "CORRECT_VALUE", "VERDICT", "ERROR_TYPE"]}
+types = ["digit_transposition", "percentage_base", "wrong_reference", "arithmetic", "unit_scale", "rounding", "none"]
+fields["ERROR_TYPE"] = next((t for t in types if (fields["ERROR_TYPE"] or "").lower().startswith(t)), fields["ERROR_TYPE"])
 print(fields)
-# expected: CORRECT_VALUE 25.0%, VERDICT INCORRECT, ERROR_TYPE percentage_base
+# the correct answer is 25.0%: INCORRECT, percentage_base
 ```
 
 Use greedy decoding and allow about 400 new tokens: long invoice calculations need the room.
 
 ## Training data
 
-8,000 synthetic, **verified** examples produced by a deterministic Python generator
-(`generator.py` in the repo). Every source table, question and true value is computed in code,
-and each incorrect claim contains exactly one injected error of a known type, so every label is
-correct by construction. An independent checker (`verify.py`) re-derives each explanation's
-arithmetic, checks every operand against the source, and checks each error type's signature:
-0 problems in 8,000 training and 600 test rows.
+12,000 synthetic, **verified** examples from a deterministic Python generator (`generator.py --style v3`).
+Every source table, question and true value is computed in code, and each incorrect claim contains
+exactly one injected error of a known type, so every label is correct by construction. An independent
+checker (`verify.py`) re-derives each explanation's arithmetic, checks every operand against the source
+in any layout, and checks each error type's signature: **0 problems in 12,000 training rows and in both
+600-row test sets.**
 
-- **Labels:** 40% correct claims, 60% incorrect, split evenly across the six error types (800 each)
-- **Documents:** quarterly results, sales tables, budgets, invoices with GST/VAT/sales tax, loan
-  interest and EMI, census/survey tables, lab measurements (1,004–1,247 rows each)
-- **Questions:** unit conversions, growth rates, percentage shares, totals, differences, averages, ratios
-- **Number formats:** 25.7% Indian (Rs, lakh, crore, 12,34,567 grouping); the rest USD/EUR with thousand/million
+- **Labels:** 40% correct claims; 1,200 of each of the six error types
+- **Documents:** quarterly results, sales, budgets, invoices with GST/VAT/sales tax, loan interest and EMI,
+  census/survey tables, lab measurements
+- **Layouts:** 64% markdown tables, 13% tab-separated, 13% space-aligned, 10% passages; transposed tables,
+  shuffled rows and columns, units moved to a note, titles dropped; 2 to 7 rows
+- **Arithmetic slips:** large, small (at least 3 units of the last digit, so they cannot pass for rounding)
+  and single-digit changes
+- **Number formats:** 25.8% Indian (Rs, lakh, crore, 12,34,567 grouping); the rest USD/EUR
 - **No real companies or people**
 
-AutoScientist also added about 3,300 general-purpose rows from its own pool (other domains) to
-help preserve general abilities; the training run used 10,878 rows in total.
+AutoScientist added general-purpose rows from its own pool to preserve general abilities; the run used
+18,199 rows in total.
 
 ### Why not platform-generated data?
-Two Adaption data runs were audited row by row before training:
-
-- *Invent a Dataset* (1,000 rows): about 35–40% of rows had wrong labels, wrong arithmetic or broken
-  format, and the six error types were badly unbalanced (389 arithmetic vs 1 digit swap).
-- *Improve Data Quality* on the verified data: the platform's quality score fell from 8.0 to 5.4;
-  it relabelled 1,308 verdicts and replaced the error types with generic labels in 99% of rows,
-  despite a blueprint forbidding this. Only 33 of 5,000 adapted rows passed every check.
-
-So training used the original verified prompt and completion columns. Full numbers are in
-`reports/adaptive_data_audit.md`.
+Two Adaption data runs were audited row by row before training. *Invent a Dataset*: about 35–40% of
+rows had wrong labels, wrong arithmetic or broken format. *Improve Data Quality* on our verified data:
+the platform's quality score fell from 8.0 to 5.4, 1,308 verdicts were flipped and error types were
+replaced in 99% of rows despite a blueprint forbidding it. Training therefore used the original verified
+columns. Details: `reports/adaptive_data_audit.md`.
 
 ## Training procedure
 
 Adaption AutoScientist, instruction tuning (SFT), LoRA on all attention and MLP projections
-(`q,k,v,o,gate,up,down`), chosen by AutoScientist's search:
+(`q,k,v,o,gate,up,down`):
 
 | Setting | Value |
 |---|---|
-| LoRA r / alpha / dropout | 32 / 64 / 0 |
-| Learning rate | 6e-5, cosine schedule, 10% warmup, min LR ratio 0.1 |
-| Epochs | 4 |
+| LoRA r / alpha / dropout | 64 / 128 / 0.05 |
+| Learning rate | 2e-4, cosine schedule, 5% warmup, min LR ratio 0.1 |
+| Epochs | 5 |
 | Batch size | 8 |
 | Weight decay / max grad norm | 0.01 / 1.0 |
-| Loss on prompt tokens | no (`train_on_inputs: false`) |
+| Loss on prompt tokens | no |
 | Hardware | 1 × NVIDIA H100 80GB |
 
-### What changed from v1
-The first version ([`Padmini1/adaption_numeric_fact_checker_verifie`](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_verifie))
-put `VERDICT` on the first line, so the model committed to a verdict before doing any arithmetic.
-It flagged 73.8% of correct claims as wrong; in 164 of those 177 cases its own working agreed with
-the claim. v2 moves the working first and the decision last, and uses 8,000 rows instead of 5,000.
-Details: `reports/v1_results.md`.
+### How we got here
+- **v1** put `VERDICT` first, so the model decided before doing any arithmetic: 73.8% false alarms.
+- **v2** ([`Padmini1/adaption_numeric_fact_checker_v2`](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_v2))
+  moved the working first and the decision last: false alarms fell to 16.7%.
+- **v3, first attempt** ([`…_v3`](https://huggingface.co/Padmini1/adaption_numeric_fact_checker_v3)) trained at
+  the default learning rate of 1e-5 and barely learned the task (format followed 15% of the time). Kept
+  public as a record; do not use it.
+- **v3 (this model)** used varied layouts, fairer arithmetic slips and 12,000 rows, trained properly.
+
+Details: `reports/v1_results.md` and `reports/v3_results.md` in the repository.
 
 ## Limitations
 
-- **Synthetic, templated data.** Seven document types and around twenty question patterns. The model
-  has not been tested on real reports, long documents, scanned tables or multi-step questions.
-- **Arithmetic is still the weak spot.** Small calculation slips are caught only 73% of the time, and
-  the model's own arithmetic on long sums (e.g. invoices with five lines) can be off.
-- **Unfamiliar table layouts.** The model is less reliable on tables shaped differently from its
-  training data. In the Kaggle demo it reversed a lakh-to-million conversion on a two-row table with no
-  title; on the test set it gets 6 of 10 lakh-to-million conversions right.
-- **One error per claim.** Claims with several mistakes, or with no single right answer, are out of scope.
-- **Stray tokens.** The model sometimes writes a few meaningless tokens before `EXPLANATION:` or
-  after `ERROR_TYPE:`. Read the four fields with a regular expression, as in the example above.
-- **Not an auditor.** Use it to flag figures for a human to check, not to approve financial documents.
+- **Synthetic training data.** Seven document types; tested on 26 real claims only.
+- **Arithmetic is the weak spot.** On the real-world set it made its own slip on a growth rate
+  (8.34% instead of 9.05%) and then agreed with a wrong claim of 8.3%.
+- **Comparing differently formatted numbers.** On a real claim of "102198 crore" it computed the right
+  answer, wrote it as "1,02,098", and wrongly said the claim matched.
+- **Multi-step unit conversions.** It got a lakh crore → crore → rupees conversion wrong (₹383 instead of ₹3,830).
+- **One error per claim.** Claims with several mistakes are out of scope.
+- **Stray tokens.** The model sometimes writes a few meaningless tokens before `EXPLANATION:` or after
+  `ERROR_TYPE:`. Read the four fields with a regular expression, as in the example above.
+- **Not an auditor.** Use it to flag figures for a human to check, not to approve documents.
 
 ## Reproducing the evaluation
 
-The repository has the exact test set (`data/test.csv`), the scoring code (`eval_core.py`), the
-Colab notebook (`evaluate.ipynb`, free T4 GPU, about 30 minutes per model), and every run's
-predictions and metrics in `results/`. A short demo notebook is on Kaggle:
-https://www.kaggle.com/models/padminimatam/numeric-fact-checker-qwen3-4b
+The repository has all three test sets (`data/`), the scoring code (`eval_core.py`), the Kaggle
+notebook that runs every comparison in one go (`kaggle/evaluate_all.ipynb`), every run's predictions and
+metrics (`results/`), and `scripts/reproduce_data.sh`, which rebuilds the training and test files byte
+for byte.
 
 ## License
 
-This adapter is released under Apache 2.0, the same license as the base model, Qwen3-4B-Base.
+Apache 2.0, the same license as the base model, Qwen3-4B-Base.

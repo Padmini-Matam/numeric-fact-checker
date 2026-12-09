@@ -1,0 +1,53 @@
+{
+ "n": 26,
+ "format_ok": 96.2,
+ "verdict_acc": 88.5,
+ "error_type_acc": 57.1,
+ "value_acc": 65.4,
+ "false_alarm_rate": 16.7,
+ "miss_rate": 7.1,
+ "by_error_type": {
+  "arithmetic": {
+   "n": 2,
+   "verdict_acc": 100.0,
+   "error_type_acc": 0.0,
+   "value_acc": 100.0
+  },
+  "digit_transposition": {
+   "n": 2,
+   "verdict_acc": 100.0,
+   "error_type_acc": 100.0,
+   "value_acc": 100.0
+  },
+  "none": {
+   "n": 12,
+   "verdict_acc": 83.3,
+   "error_type_acc": null,
+   "value_acc": 83.3
+  },
+  "percentage_base": {
+   "n": 3,
+   "verdict_acc": 100.0,
+   "error_type_acc": 33.3,
+   "value_acc": 33.3
+  },
+  "rounding": {
+   "n": 2,
+   "verdict_acc": 50.0,
+   "error_type_acc": 50.0,
+   "value_acc": 50.0
+  },
+  "unit_scale": {
+   "n": 3,
+   "verdict_acc": 100.0,
+   "error_type_acc": 100.0,
+   "value_acc": 0.0
+  },
+  "wrong_reference": {
+   "n": 2,
+   "verdict_acc": 100.0,
+   "error_type_acc": 50.0,
+   "value_acc": 50.0
+  }
+ }
+}
